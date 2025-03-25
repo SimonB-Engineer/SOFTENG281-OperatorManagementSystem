@@ -16,9 +16,19 @@ public class OperatorManagementSystem {
     location = location.trim();
 
     if (operatorName.length() >= 3 && Types.Location.fromString(location) != null) {
+      char initials = operatorName.charAt(0);
+      String initial = "" + initials;
       Types.Location place = Types.Location.fromString(location);
+
+      int i = 0;
+      for (char capital: operatorName.toCharArray()) {
+        i++;
+        if (capital == 32) {
+          initial = initial + operatorName.charAt(i);
+        }
+      }
       
-      System.out.println(String.format("Successfully created operator '%s' located in '%s'.", operatorName, place.getFullName()));
+      MessageCli.OPERATOR_CREATED.printMessage(operatorName, initial, place.getFullName());
     }
   }
 
