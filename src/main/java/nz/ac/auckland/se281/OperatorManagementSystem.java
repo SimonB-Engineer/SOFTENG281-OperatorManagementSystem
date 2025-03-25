@@ -12,6 +12,10 @@ public class OperatorManagementSystem {
 
   public void createOperator(String operatorName, String location) {
     // TODO implement
+    operatorName = operatorName.trim();
+    if (operatorName.length() >= 3) {
+      System.out.println(String.format("Successfully created operator '%s'", operatorName));
+    }
   }
 
   public void viewActivities(String operatorId) {
