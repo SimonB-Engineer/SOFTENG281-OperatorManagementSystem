@@ -10,6 +10,7 @@ public class OperatorManagementSystem {
     System.out.println("There are no matching operators found.");
   }
 
+  int[] duplicates = new int[8];
   public void createOperator(String operatorName, String location) {
     // TODO implement
     operatorName = operatorName.trim();
@@ -27,8 +28,18 @@ public class OperatorManagementSystem {
           initial = initial + operatorName.charAt(i);
         }
       }
-      
-      MessageCli.OPERATOR_CREATED.printMessage(operatorName, initial, place.getFullName());
+
+      int n = 0;
+
+      for (Types.Location check: Types.Location.values()) {
+        if (("" + check).equals("" + place)) {
+          duplicates[n] = duplicates[n] + 001;
+        }
+        n++;
+      }
+
+      String number_format = String.format("%03d",duplicates[place.ordinal()]);
+      MessageCli.OPERATOR_CREATED.printMessage(operatorName, initial + "-" + place.getLocationAbbreviation() + "-" + number_format, place.getFullName());
     }
   }
 
