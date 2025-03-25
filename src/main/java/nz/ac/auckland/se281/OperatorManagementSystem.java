@@ -13,8 +13,12 @@ public class OperatorManagementSystem {
   public void createOperator(String operatorName, String location) {
     // TODO implement
     operatorName = operatorName.trim();
-    if (operatorName.length() >= 3) {
-      System.out.println(String.format("Successfully created operator '%s'", operatorName));
+    location = location.trim();
+
+    if (operatorName.length() >= 3 && Types.Location.fromString(location) != null) {
+      Types.Location place = Types.Location.fromString(location);
+      
+      System.out.println(String.format("Successfully created operator '%s' located in '%s'.", operatorName, place.getFullName()));
     }
   }
 
