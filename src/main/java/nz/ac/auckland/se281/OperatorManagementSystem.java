@@ -8,12 +8,33 @@ public class OperatorManagementSystem {
 
   ArrayList<Operator> operators = new ArrayList<>();
 
-
   public void searchOperators(String keyword) {
     // TODO implement
     
     for (Operator ops: operators) {
+
       Types.Location locate = ops.getLocation();
+
+      if (keyword.trim().equals("*")) {
+
+        int sum = 0;
+        for (int number : duplicates) {
+          sum += number;
+        }
+
+        if (sum == 0) {
+          MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+          break;
+        } else if (sum == 1) {
+          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+        } else {
+          MessageCli.OPERATORS_FOUND.printMessage("are", "" + sum, "s", ":");
+        }
+        for (Operator op: operators) {
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
+        }
+        break;
+      }
       
       if (locate.getNameEnglish().equalsIgnoreCase(keyword) || locate.getNameTeReo().equalsIgnoreCase(keyword) || locate.getLocationAbbreviation().equalsIgnoreCase(keyword)) {
 
@@ -23,6 +44,7 @@ public class OperatorManagementSystem {
           MessageCli.OPERATORS_FOUND.printMessage("are", format, "s", ":");
 
           for (Operator op: operators) {
+
             if (op.getLocation() == locate) {
               MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
             }
@@ -32,17 +54,13 @@ public class OperatorManagementSystem {
         } else {
           MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
           MessageCli.OPERATOR_ENTRY.printMessage(ops.getOperatorName(), ops.getInitial(), locate.getFullName());
+          break;
         }
       } else if (locate == Types.Location.values()[Types.Location.values().length - 1]) {
         MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
-
       }
     }
-
-
   }
-
-
 
   int[] duplicates = new int[Types.Location.values().length];
 
