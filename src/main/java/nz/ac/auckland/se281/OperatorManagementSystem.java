@@ -9,6 +9,7 @@ public class OperatorManagementSystem {
   ArrayList<Operator> operators = new ArrayList<>();
   int[] duplicates = new int[Types.Location.values().length];
 
+
   public void searchOperators(String keyword) {
     
     if (keyword.trim().equals("*") && operators.size() == 0) {
@@ -40,6 +41,12 @@ public class OperatorManagementSystem {
         break;
       }
       
+      for (Types.Location location : Types.Location.values()) {
+        if (location.getNameEnglish().contains(keyword) || location.getNameTeReo().contains(keyword) || location.getLocationAbbreviation().contains(keyword)) {
+          keyword = location.getNameEnglish();
+        }
+      }
+
       if (locate.getNameEnglish().equalsIgnoreCase(keyword) || locate.getNameTeReo().equalsIgnoreCase(keyword) || locate.getLocationAbbreviation().equalsIgnoreCase(keyword)) {
 
         if (duplicates[locate.ordinal()] >= 2) {
@@ -65,6 +72,7 @@ public class OperatorManagementSystem {
       }
     }
   }
+
 
   public void createOperator(String operatorName, String location) {
     // TODO implement
