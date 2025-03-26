@@ -6,12 +6,14 @@ public class OperatorManagementSystem {
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
+  // ArrayList operators used to store Operator class
   ArrayList<Operator> operators = new ArrayList<>();
+  // Array which records the amount of repeated operators
   int[] duplicates = new int[Types.Location.values().length];
 
 
   public void searchOperators(String keyword) {
-    
+    // Checking the presence of operators with keyword "*" 
     if (keyword.trim().equals("*") && operators.size() == 0) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
     }
@@ -19,14 +21,14 @@ public class OperatorManagementSystem {
     for (Operator ops: operators) {
 
       Types.Location locate = ops.getLocation();
-
+      // Scenario where the keyword is "*" and operators.size() is at least 1
       if (keyword.trim().equals("*")) {
-
+        // Finding the total amount (sum) of operators created
         int sum = 0;
         for (int number : duplicates) {
           sum += number;
         }
-
+        // Displaying all operators which were created
         if (sum == 0) {
           MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
           break;
@@ -40,7 +42,7 @@ public class OperatorManagementSystem {
         }
         break;
       }
-      
+      // Checking for substring from keyword and converting it to correct format
       for (Types.Location location : Types.Location.values()) {
         if (location.getNameEnglish().toLowerCase().contains(keyword.toLowerCase()) 
         || location.getNameTeReo().toLowerCase().contains(keyword.toLowerCase()) 
@@ -48,7 +50,7 @@ public class OperatorManagementSystem {
           keyword = location.getNameEnglish();
         }
       }
-
+      // Displaying operators based on number of times repeated
       if (locate.getNameEnglish().equalsIgnoreCase(keyword) || locate.getNameTeReo().equalsIgnoreCase(keyword) || locate.getLocationAbbreviation().equalsIgnoreCase(keyword)) {
 
         if (duplicates[locate.ordinal()] >= 2) {
@@ -57,7 +59,7 @@ public class OperatorManagementSystem {
           MessageCli.OPERATORS_FOUND.printMessage("are", format, "s", ":");
 
           for (Operator op: operators) {
-
+            
             if (op.getLocation() == locate) {
               MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
             }
@@ -77,10 +79,10 @@ public class OperatorManagementSystem {
 
 
   public void createOperator(String operatorName, String location) {
-    // TODO implement
+    // Removing extra spaces from input strings
     operatorName = operatorName.trim();
     location = location.trim();
-
+    // Check to see if the operator to be created has aleady been made previously
     for (Operator op: operators) {
       Types.Location same = op.getLocation();
       if ((op.getOperatorName().equalsIgnoreCase(operatorName) || same.getNameTeReo().equalsIgnoreCase(location)) && same.getLocationAbbreviation().equalsIgnoreCase(location)) {
@@ -88,16 +90,16 @@ public class OperatorManagementSystem {
         return;
       }
     }
-
+    // Condition to check whether operatorName is valid
     if (operatorName.length() >= 3 && Types.Location.fromString(location) != null) {
       Types.Location place = Types.Location.fromString(location);
-
+      // Method to gather initials of the operatorName
       String initial = "";
       String[] words = operatorName.split(" ");
       for (String word : words) {
         initial = initial + word.charAt(0);
       }
-
+      // Adding a new record of the specific location being recorded
       int n = 0;
       for (Types.Location check: Types.Location.values()) {
         if (("" + check).equals("" + place)) {
@@ -105,12 +107,12 @@ public class OperatorManagementSystem {
         }
         n++;
       }
-
+      // Setting up the format of the operator_ID
       String number_format = String.format("%03d",duplicates[place.ordinal()]);
       String operator_ID = initial + "-" + place.getLocationAbbreviation() + "-" + number_format;
 
       MessageCli.OPERATOR_CREATED.printMessage(operatorName, operator_ID, place.getFullName());
-
+      // Recording operator and saving it in the operators ArrayList
       Operator op = new Operator(operatorName, operator_ID, place);
       operators.add(op);
     } else {
