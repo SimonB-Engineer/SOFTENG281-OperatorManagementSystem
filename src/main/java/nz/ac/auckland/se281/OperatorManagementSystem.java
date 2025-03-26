@@ -10,11 +10,11 @@ public class OperatorManagementSystem {
   int[] duplicates = new int[Types.Location.values().length];
 
   public void searchOperators(String keyword) {
-    // TODO implement
+    
     if (keyword.trim().equals("*") && operators.size() == 0) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
     }
-    
+
     for (Operator ops: operators) {
 
       Types.Location locate = ops.getLocation();
@@ -70,6 +70,14 @@ public class OperatorManagementSystem {
     // TODO implement
     operatorName = operatorName.trim();
     location = location.trim();
+
+    for (Operator op: operators) {
+      Types.Location same = op.getLocation();
+      if ((op.getOperatorName().equalsIgnoreCase(operatorName) || same.getNameTeReo().equalsIgnoreCase(location)) && same.getLocationAbbreviation().equalsIgnoreCase(location)) {
+        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(operatorName, same.getFullName());
+        return;
+      }
+    }
 
     if (operatorName.length() >= 3 && Types.Location.fromString(location) != null) {
       Types.Location place = Types.Location.fromString(location);
