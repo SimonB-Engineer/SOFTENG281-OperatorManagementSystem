@@ -2,14 +2,16 @@ package nz.ac.auckland.se281;
 
 public class Operator {
 
-  private String operatorName;
-  private String initial;
-  private String location;
+  private final String operatorName;
+  private final String opID;
+  private final String location;
+  private final Types.Location Abbreviation;
 
-  Operator(String operatorName, String initial, String location) {
+  public Operator(String operatorName, String opID, String location, Types.Location Abbreviation) {
     this.operatorName = operatorName;
-    this.initial = initial;
+    this.opID = opID;
     this.location = location;
+    this.Abbreviation = Abbreviation;
   }
 
   public String getOperatorName() {
@@ -17,10 +19,15 @@ public class Operator {
   }
 
   public String getInitial() {
-    return this.initial;
+    return this.opID;
   }
 
   public String getLocation() {
     return this.location;
   }
+
+  public Types.Location getAbbreviation() {
+    return this.Abbreviation;
+  }
+
 }
