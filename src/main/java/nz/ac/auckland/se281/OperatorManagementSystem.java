@@ -6,34 +6,46 @@ public class OperatorManagementSystem {
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
-  ArrayList<String> keep_operatorName = new ArrayList<>();
-  ArrayList<String> keep_initial = new ArrayList<>();
-  ArrayList<String> keep_number_format = new ArrayList<>();
+  ArrayList<Operator> operators = new ArrayList<>();
+
 
   public void searchOperators(String keyword) {
     // TODO implement
-    int m = 0;
-    for (Types.Location locate : Types.Location.values()) {
-      if (((locate.getNameEnglish()).equalsIgnoreCase(keyword) || (locate.getNameTeReo()).equalsIgnoreCase(keyword) || (locate.getLocationAbbreviation()).equalsIgnoreCase(keyword)) && duplicates[m] > 0) {
-        if (duplicates[m] >= 2) {
-          String format = String.format("%d",duplicates[m]);
+    
+    for (Operator ops: operators) {
+      Types.Location locate = ops.getLocation();
+      
+      if (locate.getNameEnglish().equalsIgnoreCase(keyword) || locate.getNameTeReo().equalsIgnoreCase(keyword) || locate.getLocationAbbreviation().equalsIgnoreCase(keyword)) {
+
+        if (duplicates[locate.ordinal()] >= 2) {
+          
+          String format = String.format("%d",duplicates[locate.ordinal()]);
           MessageCli.OPERATORS_FOUND.printMessage("are", format, "s", ":");
-          for (int a = 0; a < duplicates[m]; a++) {
-            MessageCli.OPERATOR_ENTRY.printMessage( keep_operatorName.get(a), keep_initial.get(a) + "-" + locate.getLocationAbbreviation() + "-" + keep_number_format.get(a), locate.getFullName());
+
+          for (Operator op: operators) {
+            if (op.getLocation() == locate) {
+              MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
+            }
           }
           break;
+
         } else {
           MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-          break;
-        } 
+          MessageCli.OPERATOR_ENTRY.printMessage(ops.getOperatorName(), ops.getInitial(), locate.getFullName());
+        }
       } else if (locate == Types.Location.values()[Types.Location.values().length - 1]) {
         MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+
       }
-      m++;
     }
+
+
   }
 
-  int[] duplicates = new int[8];
+
+
+  int[] duplicates = new int[Types.Location.values().length];
+
   public void createOperator(String operatorName, String location) {
     // TODO implement
     operatorName = operatorName.trim();
@@ -57,10 +69,12 @@ public class OperatorManagementSystem {
       }
 
       String number_format = String.format("%03d",duplicates[place.ordinal()]);
-      MessageCli.OPERATOR_CREATED.printMessage(operatorName, initial + "-" + place.getLocationAbbreviation() + "-" + number_format, place.getFullName());
-      keep_operatorName.add(operatorName);
-      keep_initial.add(initial);
-      keep_number_format.add(number_format);
+      String operator_ID = initial + "-" + place.getLocationAbbreviation() + "-" + number_format;
+
+      MessageCli.OPERATOR_CREATED.printMessage(operatorName, operator_ID, place.getFullName());
+
+      Operator op = new Operator(operatorName, operator_ID, place);
+      operators.add(op);
     }
   }
 
