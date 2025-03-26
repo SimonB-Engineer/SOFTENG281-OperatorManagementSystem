@@ -7,9 +7,13 @@ public class OperatorManagementSystem {
   public OperatorManagementSystem() {}
 
   ArrayList<Operator> operators = new ArrayList<>();
+  int[] duplicates = new int[Types.Location.values().length];
 
   public void searchOperators(String keyword) {
     // TODO implement
+    if (keyword.trim().equals("*") && operators.size() == 0) {
+      MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+    }
     
     for (Operator ops: operators) {
 
@@ -61,8 +65,6 @@ public class OperatorManagementSystem {
       }
     }
   }
-
-  int[] duplicates = new int[Types.Location.values().length];
 
   public void createOperator(String operatorName, String location) {
     // TODO implement
