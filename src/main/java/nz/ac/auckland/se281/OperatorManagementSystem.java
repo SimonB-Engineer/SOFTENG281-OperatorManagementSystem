@@ -103,6 +103,8 @@ public class OperatorManagementSystem {
 
       Operator op = new Operator(operatorName, operator_ID, place);
       operators.add(op);
+    } else {
+      MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorName);
     }
   }
 
