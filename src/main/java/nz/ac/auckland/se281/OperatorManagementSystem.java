@@ -42,7 +42,9 @@ public class OperatorManagementSystem {
       }
       
       for (Types.Location location : Types.Location.values()) {
-        if (location.getNameEnglish().contains(keyword) || location.getNameTeReo().contains(keyword) || location.getLocationAbbreviation().contains(keyword)) {
+        if (location.getNameEnglish().toLowerCase().contains(keyword.toLowerCase()) 
+        || location.getNameTeReo().toLowerCase().contains(keyword.toLowerCase()) 
+        || location.getLocationAbbreviation().toLowerCase().contains(keyword.toLowerCase())) {
           keyword = location.getNameEnglish();
         }
       }
