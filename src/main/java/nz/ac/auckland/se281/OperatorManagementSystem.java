@@ -13,7 +13,7 @@ public class OperatorManagementSystem {
   public void searchOperators(String keyword) {
     // TODO implement
     int m = 0;
-    for (Types.Location locate: Types.Location.values()) {
+    for (Types.Location locate : Types.Location.values()) {
       if (((locate.getNameEnglish()).equalsIgnoreCase(keyword) || (locate.getNameTeReo()).equalsIgnoreCase(keyword) || (locate.getLocationAbbreviation()).equalsIgnoreCase(keyword)) && duplicates[m] > 0) {
         if (duplicates[m] >= 2) {
           String format = String.format("%d",duplicates[m]);
@@ -40,16 +40,12 @@ public class OperatorManagementSystem {
     location = location.trim();
 
     if (operatorName.length() >= 3 && Types.Location.fromString(location) != null) {
-      char initials = operatorName.charAt(0);
-      String initial = "" + initials;
       Types.Location place = Types.Location.fromString(location);
 
-      int i = 0;
-      for (char capital: operatorName.toCharArray()) {
-        i++;
-        if (capital == 32) {
-          initial = initial + operatorName.charAt(i);
-        }
+      String initial = "";
+      String[] words = operatorName.split(" ");
+      for (String word : words) {
+        initial = initial + word.charAt(0);
       }
 
       int n = 0;
