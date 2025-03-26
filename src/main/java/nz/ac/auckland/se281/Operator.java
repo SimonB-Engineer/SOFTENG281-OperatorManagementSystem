@@ -4,14 +4,12 @@ public class Operator {
 
   private final String operatorName;
   private final String opID;
-  private final String location;
-  private final Types.Location Abbreviation;
+  private final Types.Location location;
 
-  public Operator(String operatorName, String opID, String location, Types.Location Abbreviation) {
+  public Operator(String operatorName, String opID, Types.Location location) {
     this.operatorName = operatorName;
     this.opID = opID;
     this.location = location;
-    this.Abbreviation = Abbreviation;
   }
 
   public String getOperatorName() {
@@ -22,12 +20,8 @@ public class Operator {
     return this.opID;
   }
 
-  public String getLocation() {
+  public Types.Location getLocation() {
     return this.location;
-  }
-
-  public Types.Location getAbbreviation() {
-    return this.Abbreviation;
   }
 
 }
