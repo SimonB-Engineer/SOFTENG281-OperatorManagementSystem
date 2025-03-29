@@ -14,9 +14,9 @@ public class OperatorManagementSystem {
 
   public void searchOperators(String keyword) {
     // Removing extra spaces from string keyword
-    keyword = keyword.trim();
+    keyword = keyword.toLowerCase().trim();
     // Checking the presence of operators with keyword "*" 
-    if (keyword.equals("*") && operators.size() == 0) {
+    if ((keyword.equals("*") && operators.size() == 0) || keyword.isEmpty()) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
       return;
     }
@@ -47,13 +47,13 @@ public class OperatorManagementSystem {
       }
       // Checking for substring from keyword inside location and converting it to correct format
       for (Types.Location location : Types.Location.values()) {
-        if (location.getNameEnglish().toLowerCase().contains(keyword.toLowerCase())) {
+        if (location.getNameEnglish().toLowerCase().contains(keyword)) {
           keyword = location.getNameEnglish();
           break;
-        } else if (location.getNameTeReo().toLowerCase().contains(keyword.toLowerCase())) {
+        } else if (location.getNameTeReo().toLowerCase().contains(keyword)) {
           keyword = location.getNameTeReo();
           break;
-        } else if (location.getLocationAbbreviation().toLowerCase().contains(keyword.toLowerCase())) {
+        } else if (location.getLocationAbbreviation().toLowerCase().contains(keyword)) {
           keyword = location.getLocationAbbreviation();
           break;
         }
@@ -80,13 +80,13 @@ public class OperatorManagementSystem {
         }
       }
       // Checking for substring from keyword inside operator name and then printing it out
-      if (ops.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
+      if (ops.getOperatorName().toLowerCase().contains(keyword)) {
         // Integer to record amount of operators contain the keyword
         int name_copy = 0;
         // ArrayList to store operators that contain the keyword
         ArrayList<Operator> operator_copies = new ArrayList<>();
         for (Operator op: operators) {
-          if (op.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
+          if (op.getOperatorName().toLowerCase().contains(keyword)) {
             operator_copies.add(op);
             name_copy++;
           }
