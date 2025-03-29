@@ -109,7 +109,7 @@ public class OperatorManagementSystem {
       }
       // Setting up the format of the operator_ID
       String number_format = String.format("%03d",duplicates[place.ordinal()]);
-      String operator_ID = initial + "-" + place.getLocationAbbreviation() + "-" + number_format;
+      String operator_ID = initial.toUpperCase() + "-" + place.getLocationAbbreviation() + "-" + number_format;
 
       MessageCli.OPERATOR_CREATED.printMessage(operatorName, operator_ID, place.getFullName());
       // Recording operator and saving it in the operators ArrayList
