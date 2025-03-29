@@ -6,9 +6,9 @@ public class OperatorManagementSystem {
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
-  // ArrayList operators used to store Operator class
+  // ArrayList used to store operators created
   ArrayList<Operator> operators = new ArrayList<>();
-  // Array which records the amount of repeated operators
+  // Array which records the amount of times a specific location has been made
   int[] duplicates = new int[Types.Location.values().length];
 
 
@@ -83,7 +83,9 @@ public class OperatorManagementSystem {
       }
       // Checking for substring from keyword inside operator name and then printing it out
       if (ops.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
+        // Integer to record amount of operators contain the keyword
         int name_copy = 0;
+        // ArrayList to store operators that contain the keyword
         ArrayList<Operator> operator_copies = new ArrayList<>();
         for (Operator op: operators) {
           if (op.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
@@ -113,7 +115,8 @@ public class OperatorManagementSystem {
     // Check to see if the operator to be created has aleady been made previously
     for (Operator op: operators) {
       Types.Location same = op.getLocation();
-      if ((op.getOperatorName().equalsIgnoreCase(operatorName) || same.getNameTeReo().equalsIgnoreCase(location)) && same.getLocationAbbreviation().equalsIgnoreCase(location)) {
+      if (op.getOperatorName().equalsIgnoreCase(operatorName) && 
+      (same.getNameEnglish().equalsIgnoreCase(location) || same.getNameTeReo().equalsIgnoreCase(location) || same.getLocationAbbreviation().equalsIgnoreCase(location))) {
         MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(operatorName, same.getFullName());
         return;
       }
