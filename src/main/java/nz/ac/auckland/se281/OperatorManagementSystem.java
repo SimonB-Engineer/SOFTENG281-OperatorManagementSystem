@@ -13,6 +13,7 @@ public class OperatorManagementSystem {
 
 
   public void searchOperators(String keyword) {
+    // Removing extra spaces from string keyword
     keyword = keyword.trim();
     // Checking the presence of operators with keyword "*" 
     if (keyword.equals("*") && operators.size() == 0) {
@@ -24,7 +25,7 @@ public class OperatorManagementSystem {
       Types.Location locate = ops.getLocation();
       // Scenario where the keyword is "*" and operators.size() is at least 1
       if (keyword.equals("*")) {
-        // Finding the total amount (sum) of operators created
+        // Finding the total amount of operators created
         int sum = 0;
         for (int number : duplicates) {
           sum += number;
@@ -43,7 +44,7 @@ public class OperatorManagementSystem {
         }
         break;
       }
-      // Checking for substring from keyword and converting it to correct format
+      // Checking for substring from keyword inside location and converting it to correct format
       for (Types.Location location : Types.Location.values()) {
         if (location.getNameEnglish().toLowerCase().contains(keyword.toLowerCase())) {
           keyword = location.getNameEnglish();
@@ -54,8 +55,6 @@ public class OperatorManagementSystem {
         } else if (location.getLocationAbbreviation().toLowerCase().contains(keyword.toLowerCase())) {
           keyword = location.getLocationAbbreviation();
           break;
-        } else if (ops.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
-          keyword = ops.getOperatorName();
         }
       }
       // Displaying operators based on number of times repeated
@@ -67,7 +66,7 @@ public class OperatorManagementSystem {
           MessageCli.OPERATORS_FOUND.printMessage("are", format, "s", ":");
 
           for (Operator op: operators) {
-            
+
             if (op.getLocation() == locate) {
               MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
             }
@@ -81,6 +80,27 @@ public class OperatorManagementSystem {
         }
       } else if (locate == Types.Location.values()[Types.Location.values().length - 1]) {
         MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+      }
+      // Checking for substring from keyword inside operator name and then printing it out
+      if (ops.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
+        int name_copy = 0;
+        ArrayList<Operator> operator_copies = new ArrayList<>();
+        for (Operator op: operators) {
+          if (op.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
+            operator_copies.add(op);
+            name_copy++;
+          }
+        }
+        if (name_copy == 1) {
+          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+        } else {
+          MessageCli.OPERATORS_FOUND.printMessage("are", "" + name_copy, "s", ":");
+        }
+        for (Operator op: operator_copies) {
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
+        }
+        operator_copies.clear();
+        break;
       }
     }
   }
