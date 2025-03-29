@@ -18,6 +18,7 @@ public class OperatorManagementSystem {
     // Checking the presence of operators with keyword "*" 
     if (keyword.equals("*") && operators.size() == 0) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+      return;
     }
 
     for (Operator ops: operators) {
@@ -42,7 +43,7 @@ public class OperatorManagementSystem {
         for (Operator op: operators) {
           MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
         }
-        break;
+        return;
       }
       // Checking for substring from keyword inside location and converting it to correct format
       for (Types.Location location : Types.Location.values()) {
@@ -57,13 +58,12 @@ public class OperatorManagementSystem {
           break;
         }
       }
-      // Displaying operators based on number of times repeated
+      // Checking if keyword matches with operators
       if (locate.getNameEnglish().equalsIgnoreCase(keyword) || locate.getNameTeReo().equalsIgnoreCase(keyword) || locate.getLocationAbbreviation().equalsIgnoreCase(keyword)) {
-
+        // Displaying operators based on number of times repeated
         if (duplicates[locate.ordinal()] >= 2) {
           
-          String format = String.format("%d",duplicates[locate.ordinal()]);
-          MessageCli.OPERATORS_FOUND.printMessage("are", format, "s", ":");
+          MessageCli.OPERATORS_FOUND.printMessage("are", "" + duplicates[locate.ordinal()], "s", ":");
 
           for (Operator op: operators) {
 
@@ -71,15 +71,13 @@ public class OperatorManagementSystem {
               MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
             }
           }
-          break;
+          return;
 
         } else {
           MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
           MessageCli.OPERATOR_ENTRY.printMessage(ops.getOperatorName(), ops.getInitial(), locate.getFullName());
-          break;
+          return;
         }
-      } else if (locate == Types.Location.values()[Types.Location.values().length - 1]) {
-        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
       }
       // Checking for substring from keyword inside operator name and then printing it out
       if (ops.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
@@ -102,7 +100,10 @@ public class OperatorManagementSystem {
           MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
         }
         operator_copies.clear();
-        break;
+        return;
+      }
+      if (operators.indexOf(ops) == operators.size() - 1) {
+        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
       }
     }
   }
