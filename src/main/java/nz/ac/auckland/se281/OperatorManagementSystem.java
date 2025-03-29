@@ -13,8 +13,9 @@ public class OperatorManagementSystem {
 
 
   public void searchOperators(String keyword) {
+    keyword = keyword.trim();
     // Checking the presence of operators with keyword "*" 
-    if (keyword.trim().equals("*") && operators.size() == 0) {
+    if (keyword.equals("*") && operators.size() == 0) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
     }
 
@@ -22,7 +23,7 @@ public class OperatorManagementSystem {
 
       Types.Location locate = ops.getLocation();
       // Scenario where the keyword is "*" and operators.size() is at least 1
-      if (keyword.trim().equals("*")) {
+      if (keyword.equals("*")) {
         // Finding the total amount (sum) of operators created
         int sum = 0;
         for (int number : duplicates) {
@@ -44,10 +45,17 @@ public class OperatorManagementSystem {
       }
       // Checking for substring from keyword and converting it to correct format
       for (Types.Location location : Types.Location.values()) {
-        if (location.getNameEnglish().toLowerCase().contains(keyword.toLowerCase()) 
-        || location.getNameTeReo().toLowerCase().contains(keyword.toLowerCase()) 
-        || location.getLocationAbbreviation().toLowerCase().contains(keyword.toLowerCase())) {
+        if (location.getNameEnglish().toLowerCase().contains(keyword.toLowerCase())) {
           keyword = location.getNameEnglish();
+          break;
+        } else if (location.getNameTeReo().toLowerCase().contains(keyword.toLowerCase())) {
+          keyword = location.getNameTeReo();
+          break;
+        } else if (location.getLocationAbbreviation().toLowerCase().contains(keyword.toLowerCase())) {
+          keyword = location.getLocationAbbreviation();
+          break;
+        } else if (ops.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
+          keyword = ops.getOperatorName();
         }
       }
       // Displaying operators based on number of times repeated
