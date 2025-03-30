@@ -40,32 +40,20 @@ public class OperatorManagementSystem {
       }
       return;
     }
-
+    // loop to determine of each created operators contains or matches the keyword
     for (Operator ops: operators) {
-
       Types.Location locate = ops.getLocation();
-      // Checking for substring from keyword inside location and converting it to correct format
-      for (Types.Location location : Types.Location.values()) {
-        if (location.getNameEnglish().toLowerCase().contains(keyword)) {
-          keyword = location.getNameEnglish();
-          break;
-        } else if (location.getNameTeReo().toLowerCase().contains(keyword)) {
-          keyword = location.getNameTeReo();
-          break;
-        } else if (location.getLocationAbbreviation().toLowerCase().contains(keyword)) {
-          keyword = location.getLocationAbbreviation();
-          break;
-        }
-      }
       // Checking if keyword matches with operators
-      if (locate.getNameEnglish().equalsIgnoreCase(keyword) || locate.getNameTeReo().equalsIgnoreCase(keyword) || locate.getLocationAbbreviation().equalsIgnoreCase(keyword)) {
+      if (locate.getNameEnglish().toLowerCase().contains(keyword) || locate.getNameTeReo().toLowerCase().contains(keyword) || locate.getLocationAbbreviation().toLowerCase().contains(keyword)) {
         // Adding operator which matches keyword to operator_match ArrayList
         operator_match.add(ops);
+        continue;
       }
       // Checking for substring from keyword inside operator name
       if (ops.getOperatorName().toLowerCase().contains(keyword)) {
         // Adding operator which name contains keyword to operator_match ArrayList
         operator_match.add(ops);
+        continue;
       }
     }
     // Displaying number of matching operators depending on the amount
