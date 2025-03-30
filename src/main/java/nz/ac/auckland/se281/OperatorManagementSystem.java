@@ -24,16 +24,11 @@ public class OperatorManagementSystem {
     }
     // Scenario where the keyword is "*" and operators.size() is at least 1
     if (keyword.equals("*")) {
-      // Finding the total amount of operators created
-      int sum = 0;
-      for (int number : duplicates) {
-        sum += number;
-      }
       // Displaying all operators which were created
-      if (sum == 1) {
+      if (operators.size() == 1) {
         MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
       } else {
-        MessageCli.OPERATORS_FOUND.printMessage("are", "" + sum, "s", ":");
+        MessageCli.OPERATORS_FOUND.printMessage("are", "" + operators.size(), "s", ":");
       }
       for (Operator op: operators) {
         MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
