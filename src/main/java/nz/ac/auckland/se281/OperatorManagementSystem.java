@@ -13,6 +13,8 @@ public class OperatorManagementSystem {
 
 
   public void searchOperators(String keyword) {
+    // ArrayList used to store operators containing/ matching keyword
+    ArrayList<Operator> operator_match = new ArrayList<>();
     // Removing extra spaces from string keyword
     keyword = keyword.toLowerCase().trim();
     // Checking the presence of operators with keyword "*" 
@@ -20,31 +22,28 @@ public class OperatorManagementSystem {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
       return;
     }
+    // Scenario where the keyword is "*" and operators.size() is at least 1
+    if (keyword.equals("*")) {
+      // Finding the total amount of operators created
+      int sum = 0;
+      for (int number : duplicates) {
+        sum += number;
+      }
+      // Displaying all operators which were created
+      if (sum == 1) {
+        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+      } else {
+        MessageCli.OPERATORS_FOUND.printMessage("are", "" + sum, "s", ":");
+      }
+      for (Operator op: operators) {
+        MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
+      }
+      return;
+    }
 
     for (Operator ops: operators) {
 
       Types.Location locate = ops.getLocation();
-      // Scenario where the keyword is "*" and operators.size() is at least 1
-      if (keyword.equals("*")) {
-        // Finding the total amount of operators created
-        int sum = 0;
-        for (int number : duplicates) {
-          sum += number;
-        }
-        // Displaying all operators which were created
-        if (sum == 0) {
-          MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
-          break;
-        } else if (sum == 1) {
-          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-        } else {
-          MessageCli.OPERATORS_FOUND.printMessage("are", "" + sum, "s", ":");
-        }
-        for (Operator op: operators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
-        }
-        return;
-      }
       // Checking for substring from keyword inside location and converting it to correct format
       for (Types.Location location : Types.Location.values()) {
         if (location.getNameEnglish().toLowerCase().contains(keyword)) {
@@ -60,51 +59,30 @@ public class OperatorManagementSystem {
       }
       // Checking if keyword matches with operators
       if (locate.getNameEnglish().equalsIgnoreCase(keyword) || locate.getNameTeReo().equalsIgnoreCase(keyword) || locate.getLocationAbbreviation().equalsIgnoreCase(keyword)) {
-        // Displaying operators based on number of times repeated
-        if (duplicates[locate.ordinal()] >= 2) {
-          
-          MessageCli.OPERATORS_FOUND.printMessage("are", "" + duplicates[locate.ordinal()], "s", ":");
-
-          for (Operator op: operators) {
-
-            if (op.getLocation() == locate) {
-              MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
-            }
-          }
-          return;
-
-        } else {
-          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-          MessageCli.OPERATOR_ENTRY.printMessage(ops.getOperatorName(), ops.getInitial(), locate.getFullName());
-          return;
-        }
+        // Adding operator which matches keyword to operator_match ArrayList
+        operator_match.add(ops);
       }
-      // Checking for substring from keyword inside operator name and then printing it out
+      // Checking for substring from keyword inside operator name
       if (ops.getOperatorName().toLowerCase().contains(keyword)) {
-        // Integer to record amount of operators contain the keyword
-        int name_copy = 0;
-        // ArrayList to store operators that contain the keyword
-        ArrayList<Operator> operator_copies = new ArrayList<>();
-        for (Operator op: operators) {
-          if (op.getOperatorName().toLowerCase().contains(keyword)) {
-            operator_copies.add(op);
-            name_copy++;
-          }
-        }
-        if (name_copy == 1) {
-          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-        } else {
-          MessageCli.OPERATORS_FOUND.printMessage("are", "" + name_copy, "s", ":");
-        }
-        for (Operator op: operator_copies) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
-        }
-        operator_copies.clear();
-        return;
+        // Adding operator which name contains keyword to operator_match ArrayList
+        operator_match.add(ops);
       }
-      if (operators.indexOf(ops) == operators.size() - 1) {
-        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+    }
+    // Displaying number of matching operators depending on the amount
+    if (operator_match.size() >= 2) {
+      MessageCli.OPERATORS_FOUND.printMessage("are", "" + operator_match.size(), "s", ":");
+      // Loop to print out all operators inside ArrayList operator_match
+      for (Operator op: operator_match) {
+        MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
       }
+    } else if (operator_match.size() == 1) {
+      // Grab singular operator inside operator_match ArrayList
+      Operator op = operator_match.get(0);
+      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+      MessageCli.OPERATOR_ENTRY.printMessage(op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
+    } else {
+      // Scenario where no operators match or contain the keyword
+      MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
     }
   }
 
