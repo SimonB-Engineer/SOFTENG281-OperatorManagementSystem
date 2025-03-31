@@ -90,13 +90,13 @@ public class OperatorManagementSystem {
       String initial = "";
       String[] words = operatorName.split(" ");
       for (String word : words) {
-        initial = initial + word.charAt(0);
+        initial += word.charAt(0);
       }
       // Adding a new record of the specific location being recorded
       int n = 0;
       for (Types.Location check: Types.Location.values()) {
         if (("" + check).equals("" + place)) {
-          duplicates[n] = duplicates[n] + 001;
+          duplicates[n] += 001;
         }
         n++;
       }
