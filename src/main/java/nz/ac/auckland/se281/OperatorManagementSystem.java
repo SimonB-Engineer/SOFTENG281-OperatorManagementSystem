@@ -88,7 +88,7 @@ public class OperatorManagementSystem {
       Types.Location place = Types.Location.fromString(location);
       // Method to gather initials of the operatorName
       String initial = "";
-      String[] words = operatorName.split(" ");
+      String[] words = operatorName.split("\\s+");
       for (String word : words) {
         initial += word.charAt(0);
       }
