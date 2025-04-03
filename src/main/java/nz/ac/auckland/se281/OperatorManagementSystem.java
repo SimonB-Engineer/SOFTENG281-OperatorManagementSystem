@@ -164,7 +164,7 @@ public class OperatorManagementSystem {
 
         MessageCli.ACTIVITY_CREATED.printMessage(activityName, activity_ID, "" + activity_type, op.getOperatorName());
         // Recording made activity for specific operator
-        Activity activity = new Activity(activityName, activity_type, activity_ID);
+        Activity activity = new Activity(activityName, activity_type, activity_ID, op.getOperatorName());
         op.addActivity(activity);
         return;
       }
@@ -174,12 +174,16 @@ public class OperatorManagementSystem {
   }
 
   public void searchActivities(String keyword) {
-    keyword = keyword.trim();
+    // Removing surrounding spaces from keyword
+    keyword = keyword.toLowerCase().trim();
+    // Scenario where keyword is "*"
     if (keyword.equals("*")) {
+      // Finding the total number of activities across all operators
       int total_activities = 0;
       for (Operator op: operators) {
         total_activities += op.OperatorActivities().size();
       }
+      // Printing out messages based on the number of total activitie
       if (total_activities == 0) {
         MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
         return;
@@ -189,12 +193,38 @@ public class OperatorManagementSystem {
       } else {
         MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
       }
+      // Printing out all activities
       for (Operator op: operators) {
-        ArrayList<Activity> activities = op.OperatorActivities();
-        for (Activity activity: activities) {
+        for (Activity activity: op.OperatorActivities()) {
           MessageCli.ACTIVITY_ENTRY.printMessage(activity.getActivityName(), activity.getActivityID(), "" + activity.getActivityType(), op.getOperatorName());
         }
       }
+      return;
+    }
+    ArrayList<Activity> activity_match = new ArrayList<>();
+    for (Operator op: operators) {
+      for (Activity activity: op.OperatorActivities()) {
+        if (activity.getActivityName().toLowerCase().contains(keyword) || ("" + activity.getActivityType()).toLowerCase().contains(keyword)) {
+          activity_match.add(activity);
+          continue;
+        }
+        Types.Location locate = op.getLocation();
+        if (locate.getNameEnglish().toLowerCase().contains(keyword) || locate.getNameTeReo().toLowerCase().contains(keyword) || locate.getLocationAbbreviation().toLowerCase().contains(keyword)) {
+          activity_match.add(activity);
+          continue;
+        }
+      }
+    }
+    if (activity_match.size() >= 2) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "" + activity_match.size(), "ies", ":");
+    } else if (activity_match.size() == 1) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+    } else {
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+      return;
+    }
+    for (Activity activity: activity_match) {
+      MessageCli.ACTIVITY_ENTRY.printMessage(activity.getActivityName(), activity.getActivityID(), "" + activity.getActivityType(), activity.getActivityOperatorName());
     }
   }
 
