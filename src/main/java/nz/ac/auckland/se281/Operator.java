@@ -5,11 +5,13 @@ public class Operator {
   private final String operatorName;
   private final String opID;
   private final Types.Location location;
+  private int activity_amount;
 
   public Operator(String operatorName, String opID, Types.Location location) {
     this.operatorName = operatorName;
     this.opID = opID;
     this.location = location;
+    this.activity_amount = 0;
   }
 
   public String getOperatorName() {
@@ -22,6 +24,15 @@ public class Operator {
 
   public Types.Location getLocation() {
     return this.location;
+  }
+
+  public int getActivityCount() {
+    return this.activity_amount;
+  }
+
+  public int addActivityCount() {
+    this.activity_amount += 1;
+    return this.activity_amount;
   }
 
 }
