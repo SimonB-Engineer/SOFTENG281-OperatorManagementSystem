@@ -1,6 +1,8 @@
 package nz.ac.auckland.se281;
 import java.util.ArrayList;
 
+import nz.ac.auckland.se281.Types.ActivityType;
+
 public class OperatorManagementSystem {
 
   // Do not change the parameters of the constructor
@@ -9,8 +11,9 @@ public class OperatorManagementSystem {
   // ArrayList used to store operators created
   ArrayList<Operator> operators = new ArrayList<>();
   // Array which records the amount of times a specific location has been made
-  int[] duplicates = new int[Types.Location.values().length];
-
+  int[] location_duplicate = new int[Types.Location.values().length];
+  // Array which records the amount of times a specific activity type has been made
+  int[] activity_duplicates = new int[Types.ActivityType.values().length];
 
   public void searchOperators(String keyword) {
     // ArrayList used to store operators containing/ matching keyword
@@ -69,7 +72,6 @@ public class OperatorManagementSystem {
     }
   }
 
-
   public void createOperator(String operatorName, String location) {
     // Removing extra spaces from input strings
     operatorName = operatorName.trim();
@@ -96,12 +98,12 @@ public class OperatorManagementSystem {
       int n = 0;
       for (Types.Location check: Types.Location.values()) {
         if (("" + check).equals("" + place)) {
-          duplicates[n] += 001;
+          location_duplicate[n] += 001;
         }
         n++;
       }
       // Setting up the format of the operator_ID
-      String number_format = String.format("%03d",duplicates[place.ordinal()]);
+      String number_format = String.format("%03d",location_duplicate[place.ordinal()]);
       String operator_ID = initial.toUpperCase() + "-" + place.getLocationAbbreviation() + "-" + number_format;
 
       MessageCli.OPERATOR_CREATED.printMessage(operatorName, operator_ID, place.getFullName());
@@ -119,8 +121,8 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
-    for (Operator op :operators) {
-      if (op.getInitial().equals(operatorId)) {
+    for (Operator op: operators) {
+      if (op.getInitial().equalsIgnoreCase(operatorId)) {
         // Temporary hard coded result since there is currently no way to create activities
         MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
         return;
@@ -130,7 +132,29 @@ public class OperatorManagementSystem {
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
-    // TODO implement
+    // Removing surrounding spaces from each input
+    activityName = activityName.trim();
+    activityType = activityType.trim();
+    operatorId = operatorId.trim();
+    // Checking for valid activity name
+    if (activityName.length() < 3) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+      return;
+    }
+    // Checking to see if the operatorId input exists 
+    for (Operator op: operators) {
+      if (op.getInitial().equalsIgnoreCase(operatorId)) {
+        // Adding a record of the specific activity being created
+        activity_duplicates[ActivityType.fromString(activityType).ordinal()]++;
+        // Creating the format of the activity_ID
+        String number_format = String.format("%03d",activity_duplicates[ActivityType.fromString(activityType).ordinal()]);
+        String activity_ID = op.getInitial() + "-" + number_format;
+
+        MessageCli.ACTIVITY_CREATED.printMessage(activityName, activity_ID, activityType, op.getOperatorName());
+        return;
+      }
+    }
+    MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
   }
 
   public void searchActivities(String keyword) {
