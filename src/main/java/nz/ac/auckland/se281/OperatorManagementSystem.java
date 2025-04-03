@@ -120,7 +120,9 @@ public class OperatorManagementSystem {
 
   public void viewActivities(String operatorId) {
     for (Operator op: operators) {
+      // Check if operatorId input matches with another created operator
       if (op.getInitial().equalsIgnoreCase(operatorId)) {
+        // Checking how many activities are under that operator and outputting a message based on that number
         if (op.getActivityCount() == 0) {
           MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
           return;
@@ -130,8 +132,14 @@ public class OperatorManagementSystem {
         } else {
           MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
         } 
+        // Printing out all the activities under that operator
+        for (Activity activity: op.activities) {
+          MessageCli.ACTIVITY_ENTRY.printMessage(activity.getActivityName(), activity.getActivityID(), "" + activity.getActivityType(), op.getOperatorName());
+        }
+        return;
       }
     }
+    // Invalid operatorId input from user
     MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
 
