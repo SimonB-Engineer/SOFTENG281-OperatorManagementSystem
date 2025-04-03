@@ -121,9 +121,15 @@ public class OperatorManagementSystem {
   public void viewActivities(String operatorId) {
     for (Operator op: operators) {
       if (op.getInitial().equalsIgnoreCase(operatorId)) {
-        // Temporary hard coded result since there is currently no way to create activities
-        MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
-        return;
+        if (op.getActivityCount() == 0) {
+          MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+          return;
+        }
+        if (op.getActivityCount() >= 2) {
+          MessageCli.ACTIVITIES_FOUND.printMessage("are", "" + op.getActivityCount(), "ies", ":");
+        } else {
+          MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+        } 
       }
     }
     MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
@@ -147,8 +153,13 @@ public class OperatorManagementSystem {
         // Creating the format of the activity_ID
         String number_format = String.format("%03d",op.getActivityCount());
         String activity_ID = op.getInitial() + "-" + number_format;
+        // Finding the type of activity the activity provided is based on the ActivityType enum
+        Types.ActivityType activity_type = Types.ActivityType.fromString(activityType);
 
-        MessageCli.ACTIVITY_CREATED.printMessage(activityName, activity_ID, activityType, op.getOperatorName());
+        MessageCli.ACTIVITY_CREATED.printMessage(activityName, activity_ID, "" + activity_type, op.getOperatorName());
+        // Recording made activity for specific operator
+        Activity activity = new Activity(activityName, activity_type, activity_ID);
+        op.addActivity(activity);
         return;
       }
     }
