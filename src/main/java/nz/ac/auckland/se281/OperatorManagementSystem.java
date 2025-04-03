@@ -183,7 +183,7 @@ public class OperatorManagementSystem {
       for (Operator op: operators) {
         total_activities += op.OperatorActivities().size();
       }
-      // Printing out messages based on the number of total activitie
+      // Printing out messages based on the number of total activities
       if (total_activities == 0) {
         MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
         return;
@@ -201,20 +201,25 @@ public class OperatorManagementSystem {
       }
       return;
     }
+    // ArrayList to store activities which contains keyword
     ArrayList<Activity> activity_match = new ArrayList<>();
+    // Check to see if activity name, activity type, or operator location contains keyword
     for (Operator op: operators) {
       for (Activity activity: op.OperatorActivities()) {
+        // Check if keyword is inside activity name or activity type
         if (activity.getActivityName().toLowerCase().contains(keyword) || ("" + activity.getActivityType()).toLowerCase().contains(keyword)) {
           activity_match.add(activity);
           continue;
         }
         Types.Location locate = op.getLocation();
+        // Check if operator location contains the keyword
         if (locate.getNameEnglish().toLowerCase().contains(keyword) || locate.getNameTeReo().toLowerCase().contains(keyword) || locate.getLocationAbbreviation().toLowerCase().contains(keyword)) {
           activity_match.add(activity);
           continue;
         }
       }
     }
+    // Printing out number of activities found message
     if (activity_match.size() >= 2) {
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "" + activity_match.size(), "ies", ":");
     } else if (activity_match.size() == 1) {
@@ -223,6 +228,7 @@ public class OperatorManagementSystem {
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
       return;
     }
+    // Print out all activities which match or contain the keyword
     for (Activity activity: activity_match) {
       MessageCli.ACTIVITY_ENTRY.printMessage(activity.getActivityName(), activity.getActivityID(), "" + activity.getActivityType(), activity.getActivityOperatorName());
     }

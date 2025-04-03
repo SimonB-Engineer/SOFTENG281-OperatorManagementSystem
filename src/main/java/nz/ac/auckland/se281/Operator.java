@@ -35,9 +35,8 @@ public class Operator {
     return this.activity_amount;
   }
 
-  public int addActivityCount() {
+  public void addActivityCount() {
     this.activity_amount += 1;
-    return this.activity_amount;
   }
 
   public void addActivity(Activity activity) {
