@@ -8,12 +8,14 @@ public class Operator {
   private final Types.Location location;
   private int activity_amount;
 
-  public ArrayList<Activity> activities = new ArrayList<>();
+  private ArrayList<Activity> activities;
 
   public Operator(String operatorName, String opID, Types.Location location) {
     this.operatorName = operatorName;
     this.opID = opID;
     this.location = location;
+
+    this.activities = new ArrayList<>();
     this.activity_amount = 0;
   }
 
@@ -39,8 +41,12 @@ public class Operator {
   }
 
   public void addActivity(Activity activity) {
-    activities.add(activity);
+    this.activities.add(activity);
     return;
+  }
+
+  public ArrayList<Activity> OperatorActivities() {
+    return this.activities;
   }
 
 }

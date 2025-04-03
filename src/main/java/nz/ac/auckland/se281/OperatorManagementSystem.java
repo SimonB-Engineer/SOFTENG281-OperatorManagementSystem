@@ -1,8 +1,6 @@
 package nz.ac.auckland.se281;
 import java.util.ArrayList;
 
-import nz.ac.auckland.se281.Types.ActivityType;
-
 public class OperatorManagementSystem {
 
   // Do not change the parameters of the constructor
@@ -133,7 +131,7 @@ public class OperatorManagementSystem {
           MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
         } 
         // Printing out all the activities under that operator
-        for (Activity activity: op.activities) {
+        for (Activity activity: op.OperatorActivities()) {
           MessageCli.ACTIVITY_ENTRY.printMessage(activity.getActivityName(), activity.getActivityID(), "" + activity.getActivityType(), op.getOperatorName());
         }
         return;
