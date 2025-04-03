@@ -169,11 +169,33 @@ public class OperatorManagementSystem {
         return;
       }
     }
+    // No matching operatorId
     MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
   }
 
   public void searchActivities(String keyword) {
-    // TODO implement
+    keyword = keyword.trim();
+    if (keyword.equals("*")) {
+      int total_activities = 0;
+      for (Operator op: operators) {
+        total_activities += op.OperatorActivities().size();
+      }
+      if (total_activities == 0) {
+        MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+        return;
+      }
+      if (total_activities >= 2) {
+        MessageCli.ACTIVITIES_FOUND.printMessage("are", "" + total_activities, "ies", ":");
+      } else {
+        MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+      }
+      for (Operator op: operators) {
+        ArrayList<Activity> activities = op.OperatorActivities();
+        for (Activity activity: activities) {
+          MessageCli.ACTIVITY_ENTRY.printMessage(activity.getActivityName(), activity.getActivityID(), "" + activity.getActivityType(), op.getOperatorName());
+        }
+      }
+    }
   }
 
   public void addPublicReview(String activityId, String[] options) {
