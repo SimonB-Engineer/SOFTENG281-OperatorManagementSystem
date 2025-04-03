@@ -12,8 +12,6 @@ public class OperatorManagementSystem {
   ArrayList<Operator> operators = new ArrayList<>();
   // Array which records the amount of times a specific location has been made
   int[] location_duplicate = new int[Types.Location.values().length];
-  // Array which records the amount of times a specific activity type has been made
-  int[] activity_duplicates = new int[Types.ActivityType.values().length];
 
   public void searchOperators(String keyword) {
     // ArrayList used to store operators containing/ matching keyword
@@ -144,10 +142,10 @@ public class OperatorManagementSystem {
     // Checking to see if the operatorId input exists 
     for (Operator op: operators) {
       if (op.getInitial().equalsIgnoreCase(operatorId)) {
-        // Adding a record of the specific activity being created
-        activity_duplicates[ActivityType.fromString(activityType).ordinal()]++;
+        // Adding a record of an activity being created for the specific operator
+        op.addActivityCount();
         // Creating the format of the activity_ID
-        String number_format = String.format("%03d",activity_duplicates[ActivityType.fromString(activityType).ordinal()]);
+        String number_format = String.format("%03d",op.getActivityCount());
         String activity_ID = op.getInitial() + "-" + number_format;
 
         MessageCli.ACTIVITY_CREATED.printMessage(activityName, activity_ID, activityType, op.getOperatorName());
