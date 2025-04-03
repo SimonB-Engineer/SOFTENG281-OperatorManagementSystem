@@ -119,7 +119,14 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
-    // TODO implement
+    for (Operator op :operators) {
+      if (op.getInitial().equals(operatorId)) {
+        // Temporary hard coded result since there is currently no way to create activities
+        MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+        return;
+      }
+    }
+    MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
