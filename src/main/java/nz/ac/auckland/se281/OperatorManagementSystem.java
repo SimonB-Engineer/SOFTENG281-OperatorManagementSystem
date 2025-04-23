@@ -248,6 +248,20 @@ public class OperatorManagementSystem {
 
   public void displayReviews(String activityId) {
     // TODO implement
+    Activity review = null;
+    for (Operator op: operators) {
+      for (Activity activity: op.OperatorActivities()) {
+        if (activity.getActivityID().equals(activityId)) {
+          review = activity;
+          break;
+        }
+      }
+      if (review!=null) {
+        break;
+      }
+    }
+    MessageCli.REVIEWS_FOUND.printMessage("are","no","s",review.getActivityName());
+
   }
 
   public void endorseReview(String reviewId) {
