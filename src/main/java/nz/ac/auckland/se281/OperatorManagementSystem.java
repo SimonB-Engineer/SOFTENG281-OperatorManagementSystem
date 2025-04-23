@@ -247,15 +247,9 @@ public class OperatorManagementSystem {
   }
 
   public void displayReviews(String activityId) {
-    // TODO implement
     Activity review = null;
     for (Operator op: operators) {
-      for (Activity activity: op.OperatorActivities()) {
-        if (activity.getActivityID().equals(activityId)) {
-          review = activity;
-          break;
-        }
-      }
+      review = op.findActivity(activityId);
       if (review!=null) {
         break;
       }

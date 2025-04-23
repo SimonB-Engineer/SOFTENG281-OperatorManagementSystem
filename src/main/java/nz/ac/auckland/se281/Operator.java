@@ -48,4 +48,13 @@ public class Operator {
     return this.activities;
   }
 
+  public Activity findActivity(String activityId) {
+      for (Activity activity: activities) {
+        if (activity.getActivityID().equals(activityId)) {
+          return activity;
+        }
+      }
+      return null;
+  }
+
 }
