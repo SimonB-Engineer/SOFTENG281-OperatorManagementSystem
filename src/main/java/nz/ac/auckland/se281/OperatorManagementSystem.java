@@ -316,11 +316,13 @@ public class OperatorManagementSystem {
         }
       } else {
         if (rate.getDetails()[1].equals("y")) {
-          MessageCli.REVIEW_ENTRY_HEADER.printMessage(rate.getDetails()[2],"5",rate.getReviewType(),rate.getReviewID(),"Anonymous");
-        } else {
-          MessageCli.REVIEW_ENTRY_HEADER.printMessage(rate.getDetails()[2],"5",rate.getReviewType(),rate.getReviewID(),rate.getDetails()[0]);
+          rate.getDetails()[0]="Anonymous";
         }
+        MessageCli.REVIEW_ENTRY_HEADER.printMessage(rate.getDetails()[2],"5",rate.getReviewType(),rate.getReviewID(),rate.getDetails()[0]);
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rate.getDetails()[3]);
+        if (rate.getEndorsed()) {
+          MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
+        }
         if (rate.getReviewType().equals("Private")) {
           if (rate.getDetails()[4].equals("n")) {
             MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
@@ -333,7 +335,23 @@ public class OperatorManagementSystem {
   }
 
   public void endorseReview(String reviewId) {
-    // TODO implement
+    Review review = null;
+    for (Operator op: operators) {
+      review = op.findReviewID(reviewId);
+      if (review!=null) {
+        break;
+      }
+    }
+    if (review!=null) {
+      if (review.getReviewType().equals("Public")) {
+        MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
+        review.setEndorsed();
+      } else {
+        MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
+        return;
+      }
+    }
+    MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
 
   public void resolveReview(String reviewId, String response) {
