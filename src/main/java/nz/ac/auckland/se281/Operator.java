@@ -57,4 +57,15 @@ public class Operator {
       return null;
   }
 
+  public Review findReviewID(String reviewId) {
+    for (Activity activity: activities) {
+      for (Review review: activity.getReviews()) {
+        if (review.getReviewID().equals(reviewId)) {
+          return review;
+        }
+      }
+    }
+    return null;
+  }
+
 }
