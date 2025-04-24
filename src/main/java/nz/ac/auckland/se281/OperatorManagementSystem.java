@@ -235,66 +235,93 @@ public class OperatorManagementSystem {
   }
 
   public void addPublicReview(String activityId, String[] options) {
+    // Initialize activity value
     Activity valid = null;
     for (Operator op: operators) {
+      // Calling findActivity function from Operator class to check if activityId is valid
       valid = op.findActivity(activityId);
+      // If activityId has been found early, then break the loop
       if (valid!=null) {
         break;
       }
     }
     if (valid!=null) {
+      // Creating reviewId format
       activityId += "-R" + valid.reviewCount();
       MessageCli.REVIEW_ADDED.printMessage("Public",activityId,valid.getActivityName());
+      // Creating new review class instance based on added review
       Review review = new Review(options, activityId, "Public");
+      // Storing review in an ArrayList inside the activity instance
       valid.addReview(review);
+      // Recording the amount of reviews added for specific activity
       valid.reviewCountAdd();
       return;
     }
+    // Message prints out if activityId is not valid
     MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
   }
 
   public void addPrivateReview(String activityId, String[] options) {
+    // Initialize activity value
     Activity valid = null;
     for (Operator op: operators) {
+      // Calling findActivity function from Operator class to check if activityId is valid
       valid = op.findActivity(activityId);
+      // If activityId has been found early, then break the loop
       if (valid!=null) {
         break;
       }
     }
     if (valid!=null) {
+      // Creating reviewId format
       activityId += "-R" + valid.reviewCount();
       MessageCli.REVIEW_ADDED.printMessage("Private",activityId,valid.getActivityName());
+      // Creating new review class instance based on added review
       Review review = new Review(options, activityId, "Private");
+      // Storing review in an ArrayList inside the activity instance
       valid.addReview(review);
+      // Recording the amount of reviews added for specific activity
       valid.reviewCountAdd();
       return;
     }
+    // Message prints out if activityId is not valid
     MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
   }
 
   public void addExpertReview(String activityId, String[] options) {
+    // Initialize activity value
     Activity valid = null;
     for (Operator op: operators) {
+      // Calling findActivity function from Operator class to check if activityId is valid
       valid = op.findActivity(activityId);
+      // If activityId has been found early, then break the loop
       if (valid!=null) {
         break;
       }
     }
     if (valid!=null) {
+      // Creating reviewId format
       activityId += "-R" + valid.reviewCount();
       MessageCli.REVIEW_ADDED.printMessage("Expert",activityId,valid.getActivityName());
+      // Creating new review class instance based on added review
       Review review = new Review(options, activityId, "Expert");
+      // Storing review in an ArrayList inside the activity instance
       valid.addReview(review);
+      // Recording the amount of reviews added for specific activity
       valid.reviewCountAdd();
       return;
     }
+    // Message prints out if activityId is not valid
     MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
   }
 
   public void displayReviews(String activityId) {
+    // Initialize activity value
     Activity review = null;
     for (Operator op: operators) {
+      // Calling findActivity function from Operator class to check if activityId is valid
       review = op.findActivity(activityId);
+      // If activityId has been found early, then break the loop
       if (review!=null) {
         break;
       }
@@ -308,29 +335,35 @@ public class OperatorManagementSystem {
       MessageCli.REVIEWS_FOUND.printMessage("are","" + (review.reviewCount()-1),"s",review.getActivityName());
     }
     for (Review rate: review.getReviews()) {
+      // Printing format for expert reviews
       if (rate.getReviewType().equals("Expert")) {
         MessageCli.REVIEW_ENTRY_HEADER.printMessage(rate.getDetails()[1],"5",rate.getReviewType(),rate.getReviewID(),rate.getDetails()[0]);
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rate.getDetails()[2]);
+        // Checking to see if the activity is recommended
         if (rate.getDetails()[3].equals("y")) {
           MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
         }
+        // Printing out the images if they do exist
         if (rate.getImageArray().size()>= 1) {
           MessageCli.REVIEW_ENTRY_IMAGES.printMessage(rate.getImages());
         }
       } else {
+        // Checking if public reviewer wants to be anonymous
         if (rate.getDetails()[1].equals("y")) {
           rate.getDetails()[0]="Anonymous";
         }
         MessageCli.REVIEW_ENTRY_HEADER.printMessage(rate.getDetails()[2],"5",rate.getReviewType(),rate.getReviewID(),rate.getDetails()[0]);
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rate.getDetails()[3]);
+        // Checking if the review is public and has been endorsed
         if (rate.getEvaluated() && rate.getReviewType().equals("Public")) {
           MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
         }
         if (rate.getReviewType().equals("Private")) {
+          // Checking if private review requests a follow-up
           if (rate.getDetails()[4].equals("y")) {
             MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(rate.getDetails()[1]);
-            MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
           } else {
+            // Printing statement based on whether the review has been resolved or not
             if (rate.getDetails()[4].equals("n")) {
               MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
             } else {
@@ -343,92 +376,124 @@ public class OperatorManagementSystem {
   }
 
   public void endorseReview(String reviewId) {
+    // Initialize review value
     Review review = null;
     for (Operator op: operators) {
+      // Calling findActivity function from Operator class to check if activityId is valid
       review = op.findReviewID(reviewId);
+      // If activityId has been found early, then break the loop
       if (review!=null) {
         break;
       }
     }
     if (review!=null) {
+      // Only public reviews are allowed to be endorsed
       if (review.getReviewType().equals("Public")) {
         MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
+        // Calling function in Review class which makes evaluated value true
         review.setEvaluated();
         return;
       } else {
+        // Print statement which displays if reviewId provided is not public
         MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
         return;
       }
     }
+    // Print statement which runs if reviewId is not valid
     MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
 
   public void resolveReview(String reviewId, String response) {
+    // Initialize review value
     Review review = null;
     for (Operator op: operators) {
+      // Calling findActivity function from Operator class to check if activityId is valid
       review = op.findReviewID(reviewId);
+      // If activityId has been found early, then break the loop
       if (review!=null) {
         break;
       }
     }
     if (review!=null) {
+      // Only private reviews can be resolved
       if (review.getReviewType().equals("Private")) {
         MessageCli.REVIEW_RESOLVED.printMessage(reviewId);
+        // Setting follow-up status to resolved response
         review.getDetails()[4] = response;
+        // Calling function in Review class which makes evaluated value true
         review.setEvaluated();
         return;
       } else {
+        // Print statement which displays if reviewId provided is not private
         MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
         return;
       }
     }
+    // Print statement which runs if reviewId is not valid
     MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {
+    // Initialize review value
     Review review = null;
     for (Operator op: operators) {
+      // Calling findActivity function from Operator class to check if activityId is valid
       review = op.findReviewID(reviewId);
+      // If activityId has been found early, then break the loop
       if (review!=null) {
         break;
       }
     }
     if (review!=null) {
+      // Can only upload review images to expert reviews
       if (review.getReviewType().equals("Expert")) {
         MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName,reviewId);
+        // Adding review image to ArrayList in Review class
         review.addImage(imageName);
         return;
       } else {
+        // Print statement which displays if reviewId provided is not expert
         MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
         return;
       }
     }
+    // Print statement which runs if reviewId is not valid
     MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
 
   public void displayTopActivities() {
+    // Initializing storing values
     Activity highest_Activity = null;
     int highest_Rating = 0;
+    // Multiple for loops to find highest rated activity on average per location
     for (Types.Location location: Types.Location.values()) {
       for (Operator op: operators) {
+        // Checking for operators in the same location
         if (op.getLocation()==location) {
           for (Activity activity: op.OperatorActivities()) {
+            // Initializing values for number of reviews (total) and summed ratings (rating) for each activity
             int total = 0;
             int rating = 0;
             for (Review review: activity.getReviews()) {
+              // Private ratings not included in the calculation
               if (review.getReviewType().equals("Private")) {
                 continue;
               }
+              // If expert or public review, add rating value to the total rating
               if (review.getReviewType().equals("Public")) {
                 rating += Integer.valueOf(review.getDetails()[2]);
               } else {
                 rating += Integer.valueOf(review.getDetails()[1]);
               }
+              // Increment total count of reviews found by 1
               total++;
             }
+            // Calculate average rating if there are any reviews in the activity
             if (total>0) {
               int average_rating = rating / total;
+              // Checking if the average rating of this activity is the highest across all other activities in said location
               if (average_rating > highest_Rating) {
+                // Setting highest rating and highest activity to new highest
                 highest_Rating = average_rating;
                 highest_Activity = activity;
               }
@@ -437,8 +502,10 @@ public class OperatorManagementSystem {
         }
       }
       if (highest_Activity==null) {
+        // No activities were found in the given location
         MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
       } else {
+        // Print statement showing the highest rated activity in a specific location
         MessageCli.TOP_ACTIVITY.printMessage(location.getFullName(),highest_Activity.getActivityName(),"" + highest_Rating);
       }
     }
