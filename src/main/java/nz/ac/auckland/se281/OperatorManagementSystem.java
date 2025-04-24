@@ -320,14 +320,19 @@ public class OperatorManagementSystem {
         }
         MessageCli.REVIEW_ENTRY_HEADER.printMessage(rate.getDetails()[2],"5",rate.getReviewType(),rate.getReviewID(),rate.getDetails()[0]);
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rate.getDetails()[3]);
-        if (rate.getEndorsed()) {
+        if (rate.getEvaluated() && rate.getReviewType().equals("Public")) {
           MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
         }
         if (rate.getReviewType().equals("Private")) {
-          if (rate.getDetails()[4].equals("n")) {
+          if (rate.getDetails()[4].equals("y")) {
+            MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(rate.getDetails()[1]);
             MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
           } else {
-            MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(rate.getDetails()[1]);
+            if (rate.getDetails()[4].equals("n")) {
+              MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
+            } else {
+              MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(rate.getDetails()[4]);
+            }
           }
         }
       }
@@ -345,7 +350,8 @@ public class OperatorManagementSystem {
     if (review!=null) {
       if (review.getReviewType().equals("Public")) {
         MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
-        review.setEndorsed();
+        review.setEvaluated();
+        return;
       } else {
         MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
         return;
@@ -355,7 +361,25 @@ public class OperatorManagementSystem {
   }
 
   public void resolveReview(String reviewId, String response) {
-    // TODO implement
+    Review review = null;
+    for (Operator op: operators) {
+      review = op.findReviewID(reviewId);
+      if (review!=null) {
+        break;
+      }
+    }
+    if (review!=null) {
+      if (review.getReviewType().equals("Private")) {
+        MessageCli.REVIEW_RESOLVED.printMessage(reviewId);
+        review.getDetails()[4] = response;
+        review.setEvaluated();
+        return;
+      } else {
+        MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
+        return;
+      }
+    }
+    MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {

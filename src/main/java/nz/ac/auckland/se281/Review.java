@@ -5,13 +5,13 @@ public class Review {
   private String[] details;
   private String reviewId;
   private String reviewType;
-  private boolean endorsed;
+  private boolean evaluated;
 
   public Review(String[] details, String reviewId, String reviewType) {
     this.details = details;
     this.reviewId = reviewId;
     this.reviewType = reviewType;
-    this.endorsed = false;
+    this.evaluated = false;
   }
 
   public String[] getDetails() {
@@ -26,12 +26,12 @@ public class Review {
     return this.reviewType;
   }
 
-  public void setEndorsed() {
-    this.endorsed = true;
+  public void setEvaluated() {
+    this.evaluated = true;
   }
 
-  public boolean getEndorsed() {
-    return this.endorsed;
+  public boolean getEvaluated() {
+    return this.evaluated;
   }
 
 }
