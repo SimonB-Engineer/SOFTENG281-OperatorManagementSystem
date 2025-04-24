@@ -245,6 +245,8 @@ public class OperatorManagementSystem {
     if (valid!=null) {
       activityId += "-R" + valid.reviewCount();
       MessageCli.REVIEW_ADDED.printMessage("Public",activityId,valid.getActivityName());
+      Review review = new Review(options, activityId, "Public");
+      valid.addReview(review);
       valid.reviewCountAdd();
       return;
     }
@@ -262,6 +264,8 @@ public class OperatorManagementSystem {
     if (valid!=null) {
       activityId += "-R" + valid.reviewCount();
       MessageCli.REVIEW_ADDED.printMessage("Private",activityId,valid.getActivityName());
+      Review review = new Review(options, activityId, "Private");
+      valid.addReview(review);
       valid.reviewCountAdd();
       return;
     }
@@ -279,6 +283,8 @@ public class OperatorManagementSystem {
     if (valid!=null) {
       activityId += "-R" + valid.reviewCount();
       MessageCli.REVIEW_ADDED.printMessage("Expert",activityId,valid.getActivityName());
+      Review review = new Review(options, activityId, "Expert");
+      valid.addReview(review);
       valid.reviewCountAdd();
       return;
     }
@@ -293,7 +299,37 @@ public class OperatorManagementSystem {
         break;
       }
     }
-    MessageCli.REVIEWS_FOUND.printMessage("are","no","s",review.getActivityName());
+    if (review.equals(null)||review.reviewCount()==1) {
+      MessageCli.REVIEWS_FOUND.printMessage("are","no","s",review.getActivityName());
+      return;
+    } else if (review.reviewCount()==2) {
+      MessageCli.REVIEWS_FOUND.printMessage("is","1","",review.getActivityName());
+    } else {
+      MessageCli.REVIEWS_FOUND.printMessage("are","" + (review.reviewCount()-1),"s",review.getActivityName());
+    }
+    for (Review rate: review.getReviews()) {
+      if (rate.getReviewType().equals("Expert")) {
+        MessageCli.REVIEW_ENTRY_HEADER.printMessage(rate.getDetails()[1],"5",rate.getReviewType(),rate.getReviewID(),rate.getDetails()[0]);
+        MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rate.getDetails()[2]);
+        if (rate.getDetails()[3].equals("y")) {
+          MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+        }
+      } else {
+        if (rate.getDetails()[1].equals("y")) {
+          MessageCli.REVIEW_ENTRY_HEADER.printMessage(rate.getDetails()[2],"5",rate.getReviewType(),rate.getReviewID(),"Anonymous");
+        } else {
+          MessageCli.REVIEW_ENTRY_HEADER.printMessage(rate.getDetails()[2],"5",rate.getReviewType(),rate.getReviewID(),rate.getDetails()[0]);
+        }
+        MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rate.getDetails()[3]);
+        if (rate.getReviewType().equals("Private")) {
+          if (rate.getDetails()[4].equals("n")) {
+            MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
+          } else {
+            MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(rate.getDetails()[1]);
+          }
+        }
+      }
+    }
   }
 
   public void endorseReview(String reviewId) {
