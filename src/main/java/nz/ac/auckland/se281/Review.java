@@ -1,4 +1,5 @@
 package nz.ac.auckland.se281;
+import java.util.ArrayList;
 
 public class Review {
 
@@ -7,11 +8,15 @@ public class Review {
   private String reviewType;
   private boolean evaluated;
 
+  private ArrayList<String> images;
+
   public Review(String[] details, String reviewId, String reviewType) {
     this.details = details;
     this.reviewId = reviewId;
     this.reviewType = reviewType;
     this.evaluated = false;
+
+    this.images = new ArrayList<>();
   }
 
   public String[] getDetails() {
@@ -32,6 +37,19 @@ public class Review {
 
   public boolean getEvaluated() {
     return this.evaluated;
+  }
+
+  public void addImage(String imageName) {
+    images.add(imageName);
+  }
+
+  public ArrayList<String> getImageArray() {
+    return this.images;
+  }
+
+  public String getImages() {
+    String pictures = String.join(",", images);
+    return pictures;
   }
 
 }

@@ -314,6 +314,9 @@ public class OperatorManagementSystem {
         if (rate.getDetails()[3].equals("y")) {
           MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
         }
+        if (rate.getImageArray().size()>= 1) {
+          MessageCli.REVIEW_ENTRY_IMAGES.printMessage(rate.getImages());
+        }
       } else {
         if (rate.getDetails()[1].equals("y")) {
           rate.getDetails()[0]="Anonymous";
@@ -383,7 +386,24 @@ public class OperatorManagementSystem {
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {
-    // TODO implement
+    Review review = null;
+    for (Operator op: operators) {
+      review = op.findReviewID(reviewId);
+      if (review!=null) {
+        break;
+      }
+    }
+    if (review!=null) {
+      if (review.getReviewType().equals("Expert")) {
+        MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName,reviewId);
+        review.addImage(imageName);
+        return;
+      } else {
+        MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
+        return;
+      }
+    }
+    MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
 
   public void displayTopActivities() {
