@@ -243,7 +243,9 @@ public class OperatorManagementSystem {
       }
     }
     if (valid!=null) {
+      activityId += "-R" + valid.reviewCount();
       MessageCli.REVIEW_ADDED.printMessage("Public",activityId,valid.getActivityName());
+      valid.reviewCountAdd();
       return;
     }
     MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
@@ -258,7 +260,9 @@ public class OperatorManagementSystem {
       }
     }
     if (valid!=null) {
+      activityId += "-R" + valid.reviewCount();
       MessageCli.REVIEW_ADDED.printMessage("Private",activityId,valid.getActivityName());
+      valid.reviewCountAdd();
       return;
     }
     MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
@@ -273,7 +277,9 @@ public class OperatorManagementSystem {
       }
     }
     if (valid!=null) {
+      activityId += "-R" + valid.reviewCount();
       MessageCli.REVIEW_ADDED.printMessage("Expert",activityId,valid.getActivityName());
+      valid.reviewCountAdd();
       return;
     }
     MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
