@@ -235,7 +235,18 @@ public class OperatorManagementSystem {
   }
 
   public void addPublicReview(String activityId, String[] options) {
-    // TODO implement
+    Activity valid = null;
+    for (Operator op: operators) {
+      valid = op.findActivity(activityId);
+      if (valid!=null) {
+        break;
+      }
+    }
+    if (valid!=null) {
+      MessageCli.REVIEW_ADDED.printMessage("Public",activityId,valid.getActivityName());
+      return;
+    }
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
   }
 
   public void addPrivateReview(String activityId, String[] options) {
@@ -255,7 +266,6 @@ public class OperatorManagementSystem {
       }
     }
     MessageCli.REVIEWS_FOUND.printMessage("are","no","s",review.getActivityName());
-
   }
 
   public void endorseReview(String reviewId) {
