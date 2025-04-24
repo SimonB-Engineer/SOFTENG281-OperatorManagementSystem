@@ -407,6 +407,40 @@ public class OperatorManagementSystem {
   }
 
   public void displayTopActivities() {
-    // TODO implement
+    Activity highest_Activity = null;
+    int highest_Rating = 0;
+    for (Types.Location location: Types.Location.values()) {
+      for (Operator op: operators) {
+        if (op.getLocation()==location) {
+          for (Activity activity: op.OperatorActivities()) {
+            int total = 0;
+            int rating = 0;
+            for (Review review: activity.getReviews()) {
+              if (review.getReviewType().equals("Private")) {
+                continue;
+              }
+              if (review.getReviewType().equals("Public")) {
+                rating += Integer.valueOf(review.getDetails()[2]);
+              } else {
+                rating += Integer.valueOf(review.getDetails()[1]);
+              }
+              total++;
+            }
+            if (total>0) {
+              int average_rating = rating / total;
+              if (average_rating > highest_Rating) {
+                highest_Rating = average_rating;
+                highest_Activity = activity;
+              }
+            }
+          }
+        }
+      }
+      if (highest_Activity==null) {
+        MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
+      } else {
+        MessageCli.TOP_ACTIVITY.printMessage(location.getFullName(),highest_Activity.getActivityName(),"" + highest_Rating);
+      }
+    }
   }
 }
