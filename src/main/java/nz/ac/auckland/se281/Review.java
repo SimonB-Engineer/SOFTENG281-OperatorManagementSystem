@@ -1,18 +1,34 @@
 package nz.ac.auckland.se281;
-import java.util.ArrayList;
 
 public abstract class Review {
 
   protected String[] details;
   protected String reviewId;
-
-  private ArrayList<String> images;
+  protected String name;
 
   public Review(String[] details, String reviewId) {
     this.details = details;
     this.reviewId = reviewId;
+    
+    if (this instanceof Public) {
+      this.name = "Public";
+    } else if (this instanceof Private) {
+      this.name = "Private";
+    } else {
+      this.name = "Expert";
+    }
+  }
 
-    this.images = new ArrayList<>();
+  public abstract int getRating();
+
+  public abstract void setRating(String rating);
+
+  public void CorrectRating() {
+    if (this.getRating()<1) {
+      this.setRating("1");
+    } else if (this.getRating()>5) {
+      this.setRating("5");
+    }
   }
 
   public String[] getDetails() {
@@ -23,17 +39,7 @@ public abstract class Review {
     return this.reviewId;
   }
 
-  public void addImage(String imageName) {
-    images.add(imageName);
+  public String getName() {
+    return this.name;
   }
-
-  public ArrayList<String> getImageArray() {
-    return this.images;
-  }
-
-  public String getImages() {
-    String pictures = String.join(",", images);
-    return pictures;
-  }
-
 }
