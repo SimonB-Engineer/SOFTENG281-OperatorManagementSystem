@@ -3,22 +3,20 @@ package nz.ac.auckland.se281;
 import java.util.ArrayList;
 
 public class Activity {
-  
+
   private final String activityName;
   private final Types.ActivityType activityType;
   private final String activityId;
   private final String operatorName;
 
-
   private int reviewCount;
   private ArrayList<Review> reviews;
 
   public Activity(
-    String activityName, 
-    Types.ActivityType activityType, 
-    String activityId, 
-    String operatorName
-  ) {
+      String activityName,
+      Types.ActivityType activityType,
+      String activityId,
+      String operatorName) {
     this.activityName = activityName;
     this.activityType = activityType;
     this.activityId = activityId;
@@ -59,5 +57,4 @@ public class Activity {
   public void reviewCountAdd() {
     this.reviewCount++;
   }
-
 }

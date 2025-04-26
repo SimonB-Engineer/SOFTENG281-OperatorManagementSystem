@@ -33,5 +33,4 @@ public class Expert extends Review {
   public void setRating(String rating) {
     this.details[1] = rating;
   }
-
 }

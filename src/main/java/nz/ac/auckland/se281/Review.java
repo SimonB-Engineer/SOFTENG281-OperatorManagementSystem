@@ -9,7 +9,7 @@ public abstract class Review {
   public Review(String[] details, String reviewId) {
     this.details = details;
     this.reviewId = reviewId;
-    
+
     if (this instanceof Public) {
       this.name = "Public";
     } else if (this instanceof Private) {

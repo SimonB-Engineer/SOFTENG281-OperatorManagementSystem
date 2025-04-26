@@ -14,7 +14,7 @@ public class Private extends Review {
   public void setFollowedUp() {
     this.followup = true;
   }
-  
+
   public boolean getFollowedUp() {
     return this.followup;
   }
@@ -26,5 +26,4 @@ public class Private extends Review {
   public String getMessage() {
     return this.message;
   }
-
 }

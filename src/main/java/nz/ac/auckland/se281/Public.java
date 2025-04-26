@@ -16,5 +16,4 @@ public class Public extends Review {
   public boolean getEndorsed() {
     return this.endorsed;
   }
-
 }
