@@ -18,7 +18,7 @@ public class Activity {
     Types.ActivityType activityType, 
     String activityId, 
     String operatorName
-    ) {
+  ) {
     this.activityName = activityName;
     this.activityType = activityType;
     this.activityId = activityId;

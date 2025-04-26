@@ -35,7 +35,7 @@ public class OperatorManagementSystem {
           op.getOperatorName(), 
           op.getInitial(), 
           op.getLocation().getFullName()
-          );
+        );
       }
       return;
     }
@@ -66,7 +66,7 @@ public class OperatorManagementSystem {
           op.getOperatorName(), 
           op.getInitial(), 
           op.getLocation().getFullName()
-          );
+        );
       }
     } else if (operatorMatch.size() == 1) {
       // Grab singular operator inside operatorMatch ArrayList
@@ -76,7 +76,7 @@ public class OperatorManagementSystem {
         op.getOperatorName(), 
         op.getInitial(), 
         op.getLocation().getFullName()
-        );
+      );
     } else {
       // Scenario where no operators match or contain the keyword
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
@@ -97,7 +97,7 @@ public class OperatorManagementSystem {
         MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
           operatorName, 
           same.getFullName()
-          );
+        );
         return;
       }
     }
@@ -162,7 +162,7 @@ public class OperatorManagementSystem {
             activity.getActivityId(), 
             "" + activity.getActivityType(), 
             op.getOperatorName()
-            );
+          );
         }
         return;
       }
@@ -196,14 +196,14 @@ public class OperatorManagementSystem {
           activityName, activityId, 
           "" + typeActivity, 
           op.getOperatorName()
-          );
+        );
         // Recording made activity for specific operator
         Activity activity = new Activity(
           activityName, 
           typeActivity, 
           activityId, 
           op.getOperatorName()
-          );
+        );
         op.addActivity(activity);
         return;
       }
@@ -240,7 +240,7 @@ public class OperatorManagementSystem {
             activity.getActivityId(), 
             "" + activity.getActivityType(), 
             op.getOperatorName()
-            );
+          );
         }
       }
       return;
@@ -282,7 +282,7 @@ public class OperatorManagementSystem {
         activity.getActivityId(), 
         "" + activity.getActivityType(), 
         activity.getActivityOperatorName()
-        );
+      );
     }
   }
 
@@ -401,7 +401,7 @@ public class OperatorManagementSystem {
         "" + (review.reviewCount()-1),
         "s",
         review.getActivityName()
-        );
+      );
     }
     for (Review rate : review.getReviews()) {
       // Printing format for expert reviews
@@ -413,7 +413,7 @@ public class OperatorManagementSystem {
           "5",
           "" + analysis.getName(),
           analysis.getReviewId(),analysis.getDetails()[0]
-          );
+        );
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(analysis.getDetails()[2]);
         // Checking to see if the activity is recommended
         if (analysis.getDetails()[3].equals("y")) {
@@ -433,7 +433,7 @@ public class OperatorManagementSystem {
           "5",
           "" + rate.getName(),
           rate.getReviewId(),rate.getDetails()[0]
-          );
+        );
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rate.getDetails()[3]);
         // Checking if the review is public and has been endorsed
         if (rate instanceof Public) {
@@ -597,7 +597,7 @@ public class OperatorManagementSystem {
           location.getFullName(),
           highestActivity.getActivityName(),
           "" + highestRating
-          );
+        );
       }
     }
   }
