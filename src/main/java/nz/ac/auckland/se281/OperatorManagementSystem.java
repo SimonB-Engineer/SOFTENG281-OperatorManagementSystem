@@ -10,11 +10,11 @@ public class OperatorManagementSystem {
   // ArrayList used to store operators created
   ArrayList<Operator> operators = new ArrayList<>();
   // Array which records the amount of times a specific location has been made
-  int[] location_duplicate = new int[Types.Location.values().length];
+  private int[] locationDuplicates = new int[Types.Location.values().length];
 
   public void searchOperators(String keyword) {
     // ArrayList used to store operators containing/ matching keyword
-    ArrayList<Operator> operator_match = new ArrayList<>();
+    ArrayList<Operator> operatorMatch = new ArrayList<>();
     // Removing extra spaces from string keyword
     keyword = keyword.toLowerCase().trim();
     // Checking the presence of operators with keyword "*" 
@@ -46,31 +46,31 @@ public class OperatorManagementSystem {
       if (locate.getNameEnglish().toLowerCase().contains(keyword) 
       || locate.getNameTeReo().toLowerCase().contains(keyword) 
       || locate.getLocationAbbreviation().toLowerCase().contains(keyword)) {
-        // Adding operator which matches keyword to operator_match ArrayList
-        operator_match.add(ops);
+        // Adding operator which matches keyword to operatorMatch ArrayList
+        operatorMatch.add(ops);
         continue;
       }
       // Checking for substring from keyword inside operator name
       if (ops.getOperatorName().toLowerCase().contains(keyword)) {
-        // Adding operator which name contains keyword to operator_match ArrayList
-        operator_match.add(ops);
+        // Adding operator which name contains keyword to operatorMatch ArrayList
+        operatorMatch.add(ops);
         continue;
       }
     }
     // Displaying number of matching operators depending on the amount
-    if (operator_match.size() >= 2) {
-      MessageCli.OPERATORS_FOUND.printMessage("are", "" + operator_match.size(), "s", ":");
-      // Loop to print out all operators inside ArrayList operator_match
-      for (Operator op : operator_match) {
+    if (operatorMatch.size() >= 2) {
+      MessageCli.OPERATORS_FOUND.printMessage("are", "" + operatorMatch.size(), "s", ":");
+      // Loop to print out all operators inside ArrayList operatorMatch
+      for (Operator op : operatorMatch) {
         MessageCli.OPERATOR_ENTRY.printMessage(
           op.getOperatorName(), 
           op.getInitial(), 
           op.getLocation().getFullName()
           );
       }
-    } else if (operator_match.size() == 1) {
-      // Grab singular operator inside operator_match ArrayList
-      Operator op = operator_match.get(0);
+    } else if (operatorMatch.size() == 1) {
+      // Grab singular operator inside operatorMatch ArrayList
+      Operator op = operatorMatch.get(0);
       MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
       MessageCli.OPERATOR_ENTRY.printMessage(
         op.getOperatorName(), 
@@ -114,21 +114,21 @@ public class OperatorManagementSystem {
       int n = 0;
       for (Types.Location check : Types.Location.values()) {
         if (("" + check).equals("" + place)) {
-          location_duplicate[n] += 001;
+          locationDuplicates[n] += 001;
         }
         n++;
       }
-      // Setting up the format of the operator_ID
-      String number_format = String.format("%03d", location_duplicate[place.ordinal()]);
-      String operator_ID = initial.toUpperCase() + 
+      // Setting up the format of the operatorId
+      String numberFormat = String.format("%03d", locationDuplicates[place.ordinal()]);
+      String operatorId = initial.toUpperCase() + 
       "-" + 
       place.getLocationAbbreviation() + 
       "-" + 
-      number_format;
+      numberFormat;
 
-      MessageCli.OPERATOR_CREATED.printMessage(operatorName, operator_ID, place.getFullName());
+      MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, place.getFullName());
       // Recording operator and saving it in the operators ArrayList
-      Operator op = new Operator(operatorName, operator_ID, place);
+      Operator op = new Operator(operatorName, operatorId, place);
       operators.add(op);
     } else {
       if (operatorName.length() < 3) {
@@ -187,8 +187,8 @@ public class OperatorManagementSystem {
         // Adding a record of an activity being created for the specific operator
         op.addActivityCount();
         // Creating the format of the activity_ID
-        String number_format = String.format("%03d", op.getActivityCount());
-        String activityId = op.getInitial() + "-" + number_format;
+        String numberFormat = String.format("%03d", op.getActivityCount());
+        String activityId = op.getInitial() + "-" + numberFormat;
         // Finding the type of activity the activity provided is based on the ActivityType enum
         Types.ActivityType typeActivity = Types.ActivityType.fromString(activityType);
 
@@ -576,12 +576,12 @@ public class OperatorManagementSystem {
             }
             // Calculate average rating if there are any reviews in the activity
             if (total > 0) {
-              int average_rating = rating / total;
+              int averageRating = rating / total;
               // Checking if the average rating of this activity is 
               // the highest across all other activities in said location
-              if (average_rating > highestRating) {
+              if (averageRating > highestRating) {
                 // Setting highest rating and highest activity to new highest
-                highestRating = average_rating;
+                highestRating = averageRating;
                 highestActivity = activity;
               }
             }

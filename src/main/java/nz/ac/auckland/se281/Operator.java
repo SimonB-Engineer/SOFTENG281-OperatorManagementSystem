@@ -5,19 +5,19 @@ import java.util.ArrayList;
 public class Operator {
 
   private final String operatorName;
-  private final String opID;
+  private final String opId;
   private final Types.Location location;
-  private int activity_amount;
+  private int activityAmount;
 
   private ArrayList<Activity> activities;
 
-  public Operator(String operatorName, String opID, Types.Location location) {
+  public Operator(String operatorName, String opId, Types.Location location) {
     this.operatorName = operatorName;
-    this.opID = opID;
+    this.opId = opId;
     this.location = location;
 
     this.activities = new ArrayList<>();
-    this.activity_amount = 0;
+    this.activityAmount = 0;
   }
 
   public String getOperatorName() {
@@ -25,7 +25,7 @@ public class Operator {
   }
 
   public String getInitial() {
-    return this.opID;
+    return this.opId;
   }
 
   public Types.Location getLocation() {
@@ -33,11 +33,11 @@ public class Operator {
   }
 
   public int getActivityCount() {
-    return this.activity_amount;
+    return this.activityAmount;
   }
 
   public void addActivityCount() {
-    this.activity_amount += 1;
+    this.activityAmount += 1;
   }
 
   public void addActivity(Activity activity) {

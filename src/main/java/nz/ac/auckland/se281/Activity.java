@@ -10,7 +10,7 @@ public class Activity {
   private final String operatorName;
 
 
-  private int review_count;
+  private int reviewCount;
   private ArrayList<Review> reviews;
 
   public Activity(
@@ -25,7 +25,7 @@ public class Activity {
     this.operatorName = operatorName;
 
     this.reviews = new ArrayList<>();
-    this.review_count = 1;
+    this.reviewCount = 1;
   }
 
   public String getActivityName() {
@@ -53,11 +53,11 @@ public class Activity {
   }
 
   public int reviewCount() {
-    return this.review_count;
+    return this.reviewCount;
   }
 
   public void reviewCountAdd() {
-    this.review_count++;
+    this.reviewCount++;
   }
 
 }
