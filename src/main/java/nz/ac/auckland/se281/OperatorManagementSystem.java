@@ -501,13 +501,10 @@ public class OperatorManagementSystem {
             int rating = 0;
             for (Review review: activity.getReviews()) {
               // Private ratings not included in the calculation
-              if (review instanceof Private) {
-                continue;
+              if (!(review instanceof Private)) {
+                rating += review.getRating();
+                total++;
               }
-              // If expert or public review, add rating value to the total rating
-              rating += review.getRating();
-              // Increment total count of reviews found by 1
-              total++;
             }
             // Calculate average rating if there are any reviews in the activity
             if (total>0) {
