@@ -8,7 +8,7 @@ public class OperatorManagementSystem {
   public OperatorManagementSystem() {}
 
   // ArrayList used to store operators created
-  ArrayList<Operator> operators = new ArrayList<>();
+  private ArrayList<Operator> operators = new ArrayList<>();
   // Array which records the amount of times a specific location has been made
   private int[] locationDuplicates = new int[Types.Location.values().length];
 
@@ -329,7 +329,7 @@ public class OperatorManagementSystem {
     if (valid != null) {
       // Creating reviewId format
       activityId += "-R" + valid.reviewCount();
-      MessageCli.REVIEW_ADDED.printMessage("Private", activityId,valid.getActivityName());
+      MessageCli.REVIEW_ADDED.printMessage("Private", activityId, valid.getActivityName());
       // Creating new review class instance based on added review
       Review review = new Private(options, activityId);
       // Changing rating number if it is not in range
@@ -358,7 +358,7 @@ public class OperatorManagementSystem {
     if (valid != null) {
       // Creating reviewId format
       activityId += "-R" + valid.reviewCount();
-      MessageCli.REVIEW_ADDED.printMessage("Expert", activityId,valid.getActivityName());
+      MessageCli.REVIEW_ADDED.printMessage("Expert", activityId, valid.getActivityName());
       // Creating new review class instance based on added review
       Review review = new Expert(options, activityId);
       // Changing rating number if it is not in range
