@@ -19,9 +19,13 @@ public abstract class Review {
     }
   }
 
-  public abstract int getRating();
+  public int getRating() {
+    return Integer.valueOf(this.details[2]);
+  }
 
-  public abstract void setRating(String rating);
+  public void setRating(String rating) {
+    this.details[2] = rating;
+  }
 
   public void CorrectRating() {
     if (this.getRating()<1) {

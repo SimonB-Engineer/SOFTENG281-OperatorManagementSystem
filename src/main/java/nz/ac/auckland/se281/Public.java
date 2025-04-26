@@ -17,12 +17,4 @@ public class Public extends Review {
     return this.endorsed;
   }
 
-  public int getRating() {
-    return Integer.valueOf(this.details[2]);
-  }
-
-  public void setRating(String rating) {
-    this.details[2] = rating;
-  }
-
 }

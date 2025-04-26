@@ -27,12 +27,4 @@ public class Private extends Review {
     return this.message;
   }
 
-  public int getRating() {
-    return Integer.valueOf(this.details[2]);
-  }
-
-  public void setRating(String rating) {
-    this.details[2] = rating;
-  }
-
 }

@@ -394,7 +394,6 @@ public class OperatorManagementSystem {
     }
   }
   
-
   public void endorseReview(String reviewId) {
     // Initialize review value
     Review review = null;

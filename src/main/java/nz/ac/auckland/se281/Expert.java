@@ -23,10 +23,12 @@ public class Expert extends Review {
     return pictures;
   }
 
+  @Override
   public int getRating() {
     return Integer.valueOf(this.details[1]);
   }
 
+  @Override
   public void setRating(String rating) {
     this.details[1] = rating;
   }
