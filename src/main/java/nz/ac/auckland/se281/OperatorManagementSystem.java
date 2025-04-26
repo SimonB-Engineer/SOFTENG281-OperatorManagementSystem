@@ -17,7 +17,7 @@ public class OperatorManagementSystem {
     ArrayList<Operator> operatorMatch = new ArrayList<>();
     // Removing extra spaces from string keyword
     keyword = keyword.toLowerCase().trim();
-    // Checking the presence of operators with keyword "*" 
+    // Checking the presence of operators with keyword "*"
     if ((keyword.equals("*") && operators.size() == 0) || keyword.isEmpty()) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
       return;
@@ -32,10 +32,7 @@ public class OperatorManagementSystem {
       }
       for (Operator op : operators) {
         MessageCli.OPERATOR_ENTRY.printMessage(
-          op.getOperatorName(), 
-          op.getInitial(), 
-          op.getLocation().getFullName()
-        );
+            op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
       }
       return;
     }
@@ -43,9 +40,9 @@ public class OperatorManagementSystem {
     for (Operator ops : operators) {
       Types.Location locate = ops.getLocation();
       // Checking if keyword matches with operators
-      if (locate.getNameEnglish().toLowerCase().contains(keyword) 
-      || locate.getNameTeReo().toLowerCase().contains(keyword) 
-      || locate.getLocationAbbreviation().toLowerCase().contains(keyword)) {
+      if (locate.getNameEnglish().toLowerCase().contains(keyword)
+          || locate.getNameTeReo().toLowerCase().contains(keyword)
+          || locate.getLocationAbbreviation().toLowerCase().contains(keyword)) {
         // Adding operator which matches keyword to operatorMatch ArrayList
         operatorMatch.add(ops);
         continue;
@@ -63,20 +60,14 @@ public class OperatorManagementSystem {
       // Loop to print out all operators inside ArrayList operatorMatch
       for (Operator op : operatorMatch) {
         MessageCli.OPERATOR_ENTRY.printMessage(
-          op.getOperatorName(), 
-          op.getInitial(), 
-          op.getLocation().getFullName()
-        );
+            op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
       }
     } else if (operatorMatch.size() == 1) {
       // Grab singular operator inside operatorMatch ArrayList
       Operator op = operatorMatch.get(0);
       MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
       MessageCli.OPERATOR_ENTRY.printMessage(
-        op.getOperatorName(), 
-        op.getInitial(), 
-        op.getLocation().getFullName()
-      );
+          op.getOperatorName(), op.getInitial(), op.getLocation().getFullName());
     } else {
       // Scenario where no operators match or contain the keyword
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
@@ -90,14 +81,12 @@ public class OperatorManagementSystem {
     // Check to see if the operator to be created has aleady been made previously
     for (Operator op : operators) {
       Types.Location same = op.getLocation();
-      if (op.getOperatorName().equalsIgnoreCase(operatorName) 
-      && (same.getNameEnglish().equalsIgnoreCase(location) 
-      || same.getNameTeReo().equalsIgnoreCase(location) 
-      || same.getLocationAbbreviation().equalsIgnoreCase(location))) {
+      if (op.getOperatorName().equalsIgnoreCase(operatorName)
+          && (same.getNameEnglish().equalsIgnoreCase(location)
+              || same.getNameTeReo().equalsIgnoreCase(location)
+              || same.getLocationAbbreviation().equalsIgnoreCase(location))) {
         MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
-          operatorName, 
-          same.getFullName()
-        );
+            operatorName, same.getFullName());
         return;
       }
     }
@@ -120,11 +109,8 @@ public class OperatorManagementSystem {
       }
       // Setting up the format of the operatorId
       String numberFormat = String.format("%03d", locationDuplicates[place.ordinal()]);
-      String operatorId = initial.toUpperCase() + 
-      "-" + 
-      place.getLocationAbbreviation() + 
-      "-" + 
-      numberFormat;
+      String operatorId =
+          initial.toUpperCase() + "-" + place.getLocationAbbreviation() + "-" + numberFormat;
 
       MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, place.getFullName());
       // Recording operator and saving it in the operators ArrayList
@@ -144,7 +130,7 @@ public class OperatorManagementSystem {
     for (Operator op : operators) {
       // Check if operatorId input matches with another created operator
       if (op.getInitial().equalsIgnoreCase(operatorId)) {
-        // Checking how many activities are under that operator 
+        // Checking how many activities are under that operator
         // and outputting a message based on that number
         if (op.getActivityCount() == 0) {
           MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
@@ -154,15 +140,14 @@ public class OperatorManagementSystem {
           MessageCli.ACTIVITIES_FOUND.printMessage("are", "" + op.getActivityCount(), "ies", ":");
         } else {
           MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
-        } 
+        }
         // Printing out all the activities under that operator
         for (Activity activity : op.getOperatorActivities()) {
           MessageCli.ACTIVITY_ENTRY.printMessage(
-            activity.getActivityName(), 
-            activity.getActivityId(), 
-            "" + activity.getActivityType(), 
-            op.getOperatorName()
-          );
+              activity.getActivityName(),
+              activity.getActivityId(),
+              "" + activity.getActivityType(),
+              op.getOperatorName());
         }
         return;
       }
@@ -181,7 +166,7 @@ public class OperatorManagementSystem {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
       return;
     }
-    // Checking to see if the operatorId input exists 
+    // Checking to see if the operatorId input exists
     for (Operator op : operators) {
       if (op.getInitial().equalsIgnoreCase(operatorId)) {
         // Adding a record of an activity being created for the specific operator
@@ -193,17 +178,10 @@ public class OperatorManagementSystem {
         Types.ActivityType typeActivity = Types.ActivityType.fromString(activityType);
 
         MessageCli.ACTIVITY_CREATED.printMessage(
-          activityName, activityId, 
-          "" + typeActivity, 
-          op.getOperatorName()
-        );
+            activityName, activityId, "" + typeActivity, op.getOperatorName());
         // Recording made activity for specific operator
-        Activity activity = new Activity(
-          activityName, 
-          typeActivity, 
-          activityId, 
-          op.getOperatorName()
-        );
+        Activity activity =
+            new Activity(activityName, typeActivity, activityId, op.getOperatorName());
         op.addActivity(activity);
         return;
       }
@@ -236,11 +214,10 @@ public class OperatorManagementSystem {
       for (Operator op : operators) {
         for (Activity activity : op.getOperatorActivities()) {
           MessageCli.ACTIVITY_ENTRY.printMessage(
-            activity.getActivityName(), 
-            activity.getActivityId(), 
-            "" + activity.getActivityType(), 
-            op.getOperatorName()
-          );
+              activity.getActivityName(),
+              activity.getActivityId(),
+              "" + activity.getActivityType(),
+              op.getOperatorName());
         }
       }
       return;
@@ -251,16 +228,16 @@ public class OperatorManagementSystem {
     for (Operator op : operators) {
       for (Activity activity : op.getOperatorActivities()) {
         // Check if keyword is inside activity name or activity type
-        if (activity.getActivityName().toLowerCase().contains(keyword) 
-        || ("" + activity.getActivityType()).toLowerCase().contains(keyword)) {
+        if (activity.getActivityName().toLowerCase().contains(keyword)
+            || ("" + activity.getActivityType()).toLowerCase().contains(keyword)) {
           activityMatch.add(activity);
           continue;
         }
         Types.Location locate = op.getLocation();
         // Check if operator location contains the keyword
-        if (locate.getNameEnglish().toLowerCase().contains(keyword) 
-        || locate.getNameTeReo().toLowerCase().contains(keyword) 
-        || locate.getLocationAbbreviation().toLowerCase().contains(keyword)) {
+        if (locate.getNameEnglish().toLowerCase().contains(keyword)
+            || locate.getNameTeReo().toLowerCase().contains(keyword)
+            || locate.getLocationAbbreviation().toLowerCase().contains(keyword)) {
           activityMatch.add(activity);
           continue;
         }
@@ -278,11 +255,10 @@ public class OperatorManagementSystem {
     // Print out all activities which match or contain the keyword
     for (Activity activity : activityMatch) {
       MessageCli.ACTIVITY_ENTRY.printMessage(
-        activity.getActivityName(), 
-        activity.getActivityId(), 
-        "" + activity.getActivityType(), 
-        activity.getActivityOperatorName()
-      );
+          activity.getActivityName(),
+          activity.getActivityId(),
+          "" + activity.getActivityType(),
+          activity.getActivityOperatorName());
     }
   }
 
@@ -397,11 +373,7 @@ public class OperatorManagementSystem {
       MessageCli.REVIEWS_FOUND.printMessage("is", "1", "", review.getActivityName());
     } else {
       MessageCli.REVIEWS_FOUND.printMessage(
-        "are",
-        "" + (review.reviewCount()-1),
-        "s",
-        review.getActivityName()
-      );
+          "are", "" + (review.reviewCount() - 1), "s", review.getActivityName());
     }
     for (Review rate : review.getReviews()) {
       // Printing format for expert reviews
@@ -409,11 +381,11 @@ public class OperatorManagementSystem {
         // Polymorph rate variable to expert class
         Expert analysis = (Expert) rate;
         MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-          analysis.getDetails()[1],
-          "5",
-          "" + analysis.getName(),
-          analysis.getReviewId(),analysis.getDetails()[0]
-        );
+            analysis.getDetails()[1],
+            "5",
+            "" + analysis.getName(),
+            analysis.getReviewId(),
+            analysis.getDetails()[0]);
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(analysis.getDetails()[2]);
         // Checking to see if the activity is recommended
         if (analysis.getDetails()[3].equals("y")) {
@@ -429,11 +401,11 @@ public class OperatorManagementSystem {
           rate.getDetails()[0] = "Anonymous";
         }
         MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-          rate.getDetails()[2],
-          "5",
-          "" + rate.getName(),
-          rate.getReviewId(),rate.getDetails()[0]
-        );
+            rate.getDetails()[2],
+            "5",
+            "" + rate.getName(),
+            rate.getReviewId(),
+            rate.getDetails()[0]);
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rate.getDetails()[3]);
         // Checking if the review is public and has been endorsed
         if (rate instanceof Public) {
@@ -460,7 +432,7 @@ public class OperatorManagementSystem {
       }
     }
   }
-  
+
   public void endorseReview(String reviewId) {
     // Initialize review value
     Review review = null;
@@ -563,7 +535,7 @@ public class OperatorManagementSystem {
         // Checking for operators in the same location
         if (op.getLocation() == location) {
           for (Activity activity : op.getOperatorActivities()) {
-            // Initializing values for number of reviews (total) 
+            // Initializing values for number of reviews (total)
             // and summed ratings (rating) for each activity
             int total = 0;
             int rating = 0;
@@ -577,7 +549,7 @@ public class OperatorManagementSystem {
             // Calculate average rating if there are any reviews in the activity
             if (total > 0) {
               int averageRating = rating / total;
-              // Checking if the average rating of this activity is 
+              // Checking if the average rating of this activity is
               // the highest across all other activities in said location
               if (averageRating > highestRating) {
                 // Setting highest rating and highest activity to new highest
@@ -594,10 +566,7 @@ public class OperatorManagementSystem {
       } else {
         // Print statement showing the highest rated activity in a specific location
         MessageCli.TOP_ACTIVITY.printMessage(
-          location.getFullName(),
-          highestActivity.getActivityName(),
-          "" + highestRating
-        );
+            location.getFullName(), highestActivity.getActivityName(), "" + highestRating);
       }
     }
   }
