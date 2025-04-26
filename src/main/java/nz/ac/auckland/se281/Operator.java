@@ -1,4 +1,5 @@
 package nz.ac.auckland.se281;
+
 import java.util.ArrayList;
 
 public class Operator {
@@ -44,23 +45,23 @@ public class Operator {
     return;
   }
 
-  public ArrayList<Activity> OperatorActivities() {
+  public ArrayList<Activity> getOperatorActivities() {
     return this.activities;
   }
 
   public Activity findActivity(String activityId) {
-      for (Activity activity: activities) {
-        if (activity.getActivityID().equals(activityId)) {
-          return activity;
-        }
+    for (Activity activity : activities) {
+      if (activity.getActivityId().equals(activityId)) {
+        return activity;
       }
-      return null;
+    }
+    return null;
   }
 
-  public Review findReviewID(String reviewId) {
-    for (Activity activity: activities) {
-      for (Review review: activity.getReviews()) {
-        if (review.getReviewID().equals(reviewId)) {
+  public Review findReviewId(String reviewId) {
+    for (Activity activity : activities) {
+      for (Review review : activity.getReviews()) {
+        if (review.getReviewId().equals(reviewId)) {
           return review;
         }
       }

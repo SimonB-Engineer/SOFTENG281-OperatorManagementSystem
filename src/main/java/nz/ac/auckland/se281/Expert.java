@@ -1,4 +1,5 @@
 package nz.ac.auckland.se281;
+
 import java.util.ArrayList;
 
 public class Expert extends Review {
@@ -6,7 +7,7 @@ public class Expert extends Review {
   private ArrayList<String> images;
 
   public Expert(String[] details, String reviewId) {
-    super(details,reviewId);
+    super(details, reviewId);
     this.images = new ArrayList<>();
   }
 

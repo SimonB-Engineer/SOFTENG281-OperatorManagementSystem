@@ -1,21 +1,27 @@
 package nz.ac.auckland.se281;
+
 import java.util.ArrayList;
 
 public class Activity {
   
   private final String activityName;
   private final Types.ActivityType activityType;
-  private final String activity_ID;
+  private final String activityId;
   private final String operatorName;
 
 
   private int review_count;
   private ArrayList<Review> reviews;
 
-  public Activity(String activityName, Types.ActivityType activityType, String activity_ID, String operatorName) {
+  public Activity(
+    String activityName, 
+    Types.ActivityType activityType, 
+    String activityId, 
+    String operatorName
+    ) {
     this.activityName = activityName;
     this.activityType = activityType;
-    this.activity_ID = activity_ID;
+    this.activityId = activityId;
     this.operatorName = operatorName;
 
     this.reviews = new ArrayList<>();
@@ -30,8 +36,8 @@ public class Activity {
     return this.activityType;
   }
 
-  public String getActivityID() {
-    return this.activity_ID;
+  public String getActivityId() {
+    return this.activityId;
   }
 
   public String getActivityOperatorName() {

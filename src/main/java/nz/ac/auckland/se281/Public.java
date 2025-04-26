@@ -5,7 +5,7 @@ public class Public extends Review {
   private boolean endorsed;
 
   public Public(String[] details, String reviewId) {
-    super(details,reviewId);
+    super(details, reviewId);
     this.endorsed = false;
   }
 

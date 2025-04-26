@@ -6,7 +6,7 @@ public class Private extends Review {
   private String message;
 
   public Private(String[] details, String reviewId) {
-    super(details,reviewId);
+    super(details, reviewId);
     this.followup = false;
     this.message = null;
   }

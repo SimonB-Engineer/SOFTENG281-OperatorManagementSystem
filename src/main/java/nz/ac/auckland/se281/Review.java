@@ -27,10 +27,10 @@ public abstract class Review {
     this.details[2] = rating;
   }
 
-  public void CorrectRating() {
-    if (this.getRating()<1) {
+  public void correctRating() {
+    if (this.getRating() < 1) {
       this.setRating("1");
-    } else if (this.getRating()>5) {
+    } else if (this.getRating() > 5) {
       this.setRating("5");
     }
   }
@@ -39,7 +39,7 @@ public abstract class Review {
     return this.details;
   }
 
-  public String getReviewID() {
+  public String getReviewId() {
     return this.reviewId;
   }
 
