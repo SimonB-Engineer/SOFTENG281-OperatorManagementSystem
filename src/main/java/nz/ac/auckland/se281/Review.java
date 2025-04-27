@@ -9,6 +9,7 @@ public abstract class Review {
   public Review(String[] details, String reviewId) {
     this.details = details;
     this.reviewId = reviewId;
+    this.correctRating();
 
     if (this instanceof Public) {
       this.name = "Public";

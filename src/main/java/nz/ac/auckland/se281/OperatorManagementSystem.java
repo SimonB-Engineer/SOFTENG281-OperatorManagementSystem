@@ -279,8 +279,6 @@ public class OperatorManagementSystem {
       MessageCli.REVIEW_ADDED.printMessage("Public", activityId, valid.getActivityName());
       // Creating new review class instance based on added review
       Review review = new Public(options, activityId);
-      // Changing rating number if it is not in range
-      review.correctRating();
       // Storing review in an ArrayList inside the activity instance
       valid.addReview(review);
       // Recording the amount of reviews added for specific activity
@@ -308,8 +306,6 @@ public class OperatorManagementSystem {
       MessageCli.REVIEW_ADDED.printMessage("Private", activityId, valid.getActivityName());
       // Creating new review class instance based on added review
       Review review = new Private(options, activityId);
-      // Changing rating number if it is not in range
-      review.correctRating();
       // Storing review in an ArrayList inside the activity instance
       valid.addReview(review);
       // Recording the amount of reviews added for specific activity
@@ -337,8 +333,6 @@ public class OperatorManagementSystem {
       MessageCli.REVIEW_ADDED.printMessage("Expert", activityId, valid.getActivityName());
       // Creating new review class instance based on added review
       Review review = new Expert(options, activityId);
-      // Changing rating number if it is not in range
-      review.correctRating();
       // Storing review in an ArrayList inside the activity instance
       valid.addReview(review);
       // Recording the amount of reviews added for specific activity
