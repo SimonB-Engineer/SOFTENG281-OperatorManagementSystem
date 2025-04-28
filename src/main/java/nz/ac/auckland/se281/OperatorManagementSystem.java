@@ -370,10 +370,6 @@ public class OperatorManagementSystem {
           "are", "" + (review.reviewCount() - 1), "s", review.getActivityName());
     }
     for (Review rate : review.getReviews()) {
-      // Checking if public reviewer wants to be anonymous
-      if (rate.getDetails()[1].equals("y")) {
-        rate.getDetails()[0] = "Anonymous";
-      }
       // Printing format for review
       MessageCli.REVIEW_ENTRY_HEADER.printMessage(
           "" + rate.getRating(),
