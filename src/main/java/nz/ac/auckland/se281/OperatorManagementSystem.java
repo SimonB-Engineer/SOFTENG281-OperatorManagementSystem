@@ -370,16 +370,21 @@ public class OperatorManagementSystem {
           "are", "" + (review.reviewCount() - 1), "s", review.getActivityName());
     }
     for (Review rate : review.getReviews()) {
-      // Printing format for expert reviews
+      // Checking if public reviewer wants to be anonymous
+      if (rate.getDetails()[1].equals("y")) {
+        rate.getDetails()[0] = "Anonymous";
+      }
+      // Printing format for review
+      MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+          "" + rate.getRating(),
+          "5",
+          "" + rate.getName(),
+          rate.getReviewId(),
+          rate.getDetails()[0]);
       if (rate instanceof Expert) {
         // Polymorph rate variable to expert class
         Expert analysis = (Expert) rate;
-        MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-            analysis.getDetails()[1],
-            "5",
-            "" + analysis.getName(),
-            analysis.getReviewId(),
-            analysis.getDetails()[0]);
+        // Printing out review text for expert reviews
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(analysis.getDetails()[2]);
         // Checking to see if the activity is recommended
         if (analysis.getDetails()[3].equals("y")) {
@@ -390,16 +395,7 @@ public class OperatorManagementSystem {
           MessageCli.REVIEW_ENTRY_IMAGES.printMessage(analysis.getImages());
         }
       } else {
-        // Checking if public reviewer wants to be anonymous
-        if (rate.getDetails()[1].equals("y")) {
-          rate.getDetails()[0] = "Anonymous";
-        }
-        MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-            rate.getDetails()[2],
-            "5",
-            "" + rate.getName(),
-            rate.getReviewId(),
-            rate.getDetails()[0]);
+        // Printing out review text for public and private reviews
         MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rate.getDetails()[3]);
         // Checking if the review is public and has been endorsed
         if (rate instanceof Public) {
@@ -446,12 +442,11 @@ public class OperatorManagementSystem {
         MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
         // Calling function in Review class which makes evaluated value true
         rate.setEndorsed();
-        return;
       } else {
         // Print statement which displays if reviewId provided is not public
         MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
-        return;
       }
+      return;
     }
     // Print statement which runs if reviewId is not valid
     MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
@@ -478,12 +473,11 @@ public class OperatorManagementSystem {
         rate.setMessage(response);
         // Calling function in Review class which makes evaluated value true
         rate.setFollowedUp();
-        return;
       } else {
         // Print statement which displays if reviewId provided is not private
         MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
-        return;
       }
+      return;
     }
     // Print statement which runs if reviewId is not valid
     MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
@@ -508,12 +502,11 @@ public class OperatorManagementSystem {
         MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
         // Adding review image to ArrayList in Review class
         rate.addImage(imageName);
-        return;
       } else {
         // Print statement which displays if reviewId provided is not expert
         MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
-        return;
       }
+      return;
     }
     // Print statement which runs if reviewId is not valid
     MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);

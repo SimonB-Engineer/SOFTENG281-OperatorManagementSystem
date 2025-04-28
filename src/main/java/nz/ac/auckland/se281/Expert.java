@@ -12,7 +12,7 @@ public class Expert extends Review {
   }
 
   public void addImage(String imageName) {
-    images.add(imageName);
+    this.images.add(imageName);
   }
 
   public ArrayList<String> getImageArray() {
@@ -20,7 +20,7 @@ public class Expert extends Review {
   }
 
   public String getImages() {
-    String pictures = String.join(",", images);
+    String pictures = String.join(",", this.images);
     return pictures;
   }
 
