@@ -50,8 +50,9 @@ public class Operator {
   }
 
   public Activity findActivity(String activityId) {
+    activityId = activityId.trim();
     for (Activity activity : activities) {
-      if (activity.getActivityId().equals(activityId)) {
+      if (activity.getActivityId().equalsIgnoreCase(activityId)) {
         return activity;
       }
     }
@@ -59,9 +60,10 @@ public class Operator {
   }
 
   public Review findReviewId(String reviewId) {
+    reviewId = reviewId.trim();
     for (Activity activity : activities) {
       for (Review review : activity.getReviews()) {
-        if (review.getReviewId().equals(reviewId)) {
+        if (review.getReviewId().equalsIgnoreCase(reviewId)) {
           return review;
         }
       }
